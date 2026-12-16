@@ -43,7 +43,6 @@ describe('config', () => {
       { name: 'marker without position', cfg: { floorplan: 'a.svg', markers: [{ entity: 'light.a' }] } },
       { name: 'bad kind', cfg: { floorplan: 'a.svg', markers: [{ entity: 'light.a', x: 1, y: 1, kind: 'x' }] } },
       { name: 'short room', cfg: { floorplan: 'a.svg', rooms: [{ points: [[0, 0]], area: 'a' }] } },
-      { name: 'room without source', cfg: { floorplan: 'a.svg', rooms: [{ points: [[0, 0], [1, 0], [1, 1]] }] } },
     ];
 
     for (const test of tests) {

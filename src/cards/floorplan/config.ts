@@ -39,13 +39,14 @@ function marker(raw: unknown, i: number): Marker {
   if (typeof m.entity !== 'string' || m.entity === '') {
     throw new ConfigError(`${path}.entity is required`);
   }
+  const kind = oneOf(m.kind, KINDS, 'light', `${path}.kind`);
   const size = m.size === undefined ? DEFAULT_SIZE : num(m.size, `${path}.size`);
   return {
     entity: m.entity,
     x: num(m.x, `${path}.x`),
     y: num(m.y, `${path}.y`),
-    kind: oneOf(m.kind, KINDS, 'light', `${path}.kind`),
-    shape: oneOf(m.shape, SHAPES, 'circle', `${path}.shape`),
+    kind,
+    shape: oneOf(m.shape, SHAPES, kind === 'door' || kind === 'window' ? 'rect' : 'circle', `${path}.shape`),
     width: m.width === undefined ? size : num(m.width, `${path}.width`),
     height: m.height === undefined ? size : num(m.height, `${path}.height`),
     color: m.color,
@@ -69,9 +70,6 @@ function room(raw: unknown, i: number): Room {
   const entities: string[] = r.entities ?? (r.entity ? [r.entity] : []);
   if (!Array.isArray(entities) || entities.some((e) => typeof e !== 'string')) {
     throw new ConfigError(`${path}.entities must be a list of entity ids`);
-  }
-  if (entities.length === 0 && !r.area) {
-    throw new ConfigError(`${path} needs entities or an area`);
   }
   return {
     name: r.name ?? '',
@@ -100,7 +98,7 @@ export function normalizeConfig(input: unknown): FloorplanConfig {
     floorplan: c.floorplan,
     width: c.width === undefined ? undefined : num(c.width, 'width'),
     height: c.height === undefined ? undefined : num(c.height, 'height'),
-    markers: markers.map(marker),
+    markers: markers.filter((m) => !(m && m.entity === '')).map(marker),
     rooms: rooms.map(room),
   };
 }

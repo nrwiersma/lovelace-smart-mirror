@@ -12,12 +12,12 @@ export class FloorplanCard extends LitElement {
   static properties = {
     hass: { attribute: false },
     _config: { state: true },
-    _size: { state: true },
+    _natural: { state: true },
   };
 
   hass?: HomeAssistant;
   _config?: FloorplanConfig;
-  _size?: Size;
+  _natural?: Size;
   private _entities: string[] = [];
 
   static getStubConfig(): Record<string, unknown> {
@@ -38,17 +38,25 @@ export class FloorplanCard extends LitElement {
       throw e;
     }
     this._entities = collectEntities(this._config);
-    this._size = undefined;
     const c = this._config;
     if (c.width && c.height) {
-      this._size = { width: c.width, height: c.height };
       return;
     }
     loadSize(c.floorplan).then((s) => {
       if (this._config === c) {
-        this._size = { width: c.width ?? s.width, height: c.height ?? s.height };
+        this._natural = s;
       }
     });
+  }
+
+  private _size(): Size | undefined {
+    const c = this._config;
+    if (!c) {
+      return undefined;
+    }
+    const width = c.width || this._natural?.width;
+    const height = c.height || this._natural?.height;
+    return width && height ? { width, height } : undefined;
   }
 
   getCardSize(): number {
@@ -63,7 +71,7 @@ export class FloorplanCard extends LitElement {
     if (!this._config) {
       return false;
     }
-    if (changed.has('_config') || changed.has('_size')) {
+    if (changed.has('_config') || changed.has('_natural')) {
       return true;
     }
     const old = changed.get('hass') as HomeAssistant | undefined;
@@ -78,12 +86,13 @@ export class FloorplanCard extends LitElement {
   }
 
   protected render(): TemplateResult | typeof nothing {
-    if (!this._config || !this.hass || !this._size) {
+    const size = this._size();
+    if (!this._config || !this.hass || !size) {
       return nothing;
     }
     const c = this._config;
     const hass = this.hass;
-    const { width, height } = this._size;
+    const { width, height } = size;
     return html`
       <ha-card>
         <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Floorplan">

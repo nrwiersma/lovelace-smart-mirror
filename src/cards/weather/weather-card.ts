@@ -191,12 +191,18 @@ export class WeatherCard extends LitElement {
       width: 60px;
     }
 
+    .weather {
+      display: flex;
+      flex-direction: column;
+    }
+
     .forecast {
+      display: flex;
+      justify-content: space-between;
       margin-top: 10px;
     }
 
     .forecast > span {
-      display: inline-block;
       margin: 0 15px;
       text-align: center;
     }

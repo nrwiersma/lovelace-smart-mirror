@@ -23,7 +23,7 @@ const GENERAL = [
 
 const MARKER = [
   { name: 'entity', selector: { entity: {} } },
-  { type: 'grid', name: '', schema: [select('kind', KINDS), select('shape', ['circle', 'rect']), number('size'), number('x'), number('y')] },
+  { type: 'grid', name: '', schema: [select('kind', KINDS), select('shape', ['circle', 'rect']), number('size'), number('width'), number('height'), number('x'), number('y')] },
 ];
 
 const ROOM = [
@@ -58,7 +58,7 @@ export class FloorplanCardEditor extends LitElement {
   static properties = {
     hass: { attribute: false },
     _config: { state: true },
-    _size: { state: true },
+    _natural: { state: true },
     _tool: { state: true },
     _sel: { state: true },
     _draft: { state: true },
@@ -66,7 +66,7 @@ export class FloorplanCardEditor extends LitElement {
 
   hass?: unknown;
   _config: Cfg = {};
-  _size: Size = { width: 100, height: 100 };
+  _natural: Size = { width: 100, height: 100 };
   _tool: Tool = 'select';
   _sel: Selection;
   _draft: [number, number][] = [];
@@ -80,18 +80,20 @@ export class FloorplanCardEditor extends LitElement {
 
   private _refreshSize(): void {
     const url = this._config.floorplan as string | undefined;
-    const c = this._config;
-    if (c.width && c.height) {
-      this._size = { width: c.width, height: c.height };
-      return;
-    }
     if (!url || url === this._loaded) {
       return;
     }
     this._loaded = url;
     loadSize(url).then((s) => {
-      this._size = { width: c.width ?? s.width, height: c.height ?? s.height };
+      if (this._loaded === url) {
+        this._natural = s;
+      }
     });
+  }
+
+  private get _size(): Size {
+    const c = this._config;
+    return { width: c.width || this._natural.width, height: c.height || this._natural.height };
   }
 
   private _fire(config: Cfg): void {
@@ -169,6 +171,15 @@ export class FloorplanCardEditor extends LitElement {
     this._tool = 'select';
   }
 
+  private _closeRoom = (e: PointerEvent): void => {
+    e.stopPropagation();
+    this._finishRoom();
+  };
+
+  private _undoPoint(): void {
+    this._draft = this._draft.slice(0, -1);
+  }
+
   private _setTool(tool: Tool): void {
     this._tool = tool;
     this._draft = [];
@@ -222,13 +233,21 @@ export class FloorplanCardEditor extends LitElement {
         })}
         ${markers.map((m, i) => {
           const size = (m.size ?? 10) as number;
+          const w = (m.width ?? size) as number;
+          const h = (m.height ?? size) as number;
           const on = sel?.type === 'marker' && sel.index === i;
-          return svg`<circle class="marker ${on ? 'selected' : ''}" cx=${m.x} cy=${m.y} r=${size / 2}
-            @pointerdown=${(e: PointerEvent) => this._startDrag(e, { type: 'marker', index: i }, { type: 'marker', index: i })} />`;
+          const down = (e: PointerEvent) => this._startDrag(e, { type: 'marker', index: i }, { type: 'marker', index: i });
+          const rect = (m.shape ?? (m.kind === 'door' || m.kind === 'window' ? 'rect' : 'circle')) === 'rect';
+          return rect
+            ? svg`<rect class="marker ${on ? 'selected' : ''}" x=${m.x - w / 2} y=${m.y - h / 2} width=${w} height=${h} @pointerdown=${down} />`
+            : svg`<ellipse class="marker ${on ? 'selected' : ''}" cx=${m.x} cy=${m.y} rx=${w / 2} ry=${h / 2} @pointerdown=${down} />`;
         })}
         ${this._draft.length > 0
           ? svg`<polyline class="draft" points=${this._draft.map((p) => p.join(',')).join(' ')} />
-              ${this._draft.map((p) => svg`<circle class="vertex" cx=${p[0]} cy=${p[1]} r=${unit * 1.5} />`)}`
+              ${this._draft.map(
+                (p, v) => svg`<circle class="vertex ${v === 0 && this._draft.length >= 3 ? 'close' : ''}" cx=${p[0]} cy=${p[1]} r=${unit * 1.5}
+                  @pointerdown=${v === 0 && this._draft.length >= 3 ? this._closeRoom : nothing} />`,
+              )}`
           : nothing}
       </svg>
     `;
@@ -278,14 +297,15 @@ export class FloorplanCardEditor extends LitElement {
           ([t, label]) => html`<button class=${this._tool === t ? 'active' : ''} @click=${() => this._setTool(t)}>${label}</button>`,
         )}
         ${this._tool === 'room'
-          ? html`<button ?disabled=${this._draft.length < 3} @click=${this._finishRoom}>Finish room</button>`
+          ? html`<button ?disabled=${this._draft.length === 0} @click=${this._undoPoint}>Undo point</button>
+              <button class="active" ?disabled=${this._draft.length < 3} @click=${this._finishRoom}>Finish room</button>`
           : nothing}
       </div>
       <p class="hint">
         ${this._tool === 'marker'
           ? 'Click the plan to place a marker.'
           : this._tool === 'room'
-            ? 'Click each corner of the room, then finish.'
+            ? `Click each corner of the room, then press Finish room or click the first point to close it. (${this._draft.length} placed, at least 3 needed)`
             : 'Select to edit. Drag markers and room corners to move them.'}
       </p>
       ${this._canvas()} ${this._details()}
@@ -348,6 +368,13 @@ export class FloorplanCardEditor extends LitElement {
       fill: #fff;
       stroke: #000;
       cursor: move;
+    }
+    .vertex.close {
+      fill: #4caf50;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
     }
     .draft {
       fill: none;
