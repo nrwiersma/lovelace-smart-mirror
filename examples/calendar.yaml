@@ -1,0 +1,6 @@
+type: custom:smart-mirror-calendar
+entities:
+  - calendar.family
+  - calendar.work
+max_days: 7
+max_events: 10

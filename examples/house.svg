@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <g fill="none" stroke="#e0e0e0" stroke-width="4" stroke-linecap="square">
+    <rect x="20" y="20" width="360" height="260" />
+    <path d="M200 20V140M20 140H200M200 140H380M120 140V280M280 140V280" stroke-width="3" />
+  </g>
+  <g stroke="#222" stroke-width="6">
+    <path d="M70 140H100M230 140H260M180 20H220" />
+  </g>
+</svg>

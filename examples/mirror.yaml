@@ -1,0 +1,28 @@
+views:
+  - title: Mirror
+    type: custom:smart-mirror-layout
+    cards:
+      - type: custom:smart-mirror-clock
+        view_layout:
+          region: top-left
+      - type: custom:smart-mirror-weather
+        entity: weather.home
+        forecast_days: 3
+        view_layout:
+          region: top-right
+      - type: custom:smart-mirror-gauge
+        view_layout:
+          region: middle-left
+        gauge: { radius: 100, width: 20 }
+        bars:
+          - entity: sensor.tank_percent
+            color: "#5794f2"
+      - type: markdown
+        content: Hello
+        # middle-center is the default region
+      - type: custom:smart-mirror-calendar
+        entities:
+          - calendar.family
+          - calendar.work
+        view_layout:
+          region: bottom-center

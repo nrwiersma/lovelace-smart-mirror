@@ -1,0 +1,4 @@
+type: custom:smart-mirror-weather
+entity: weather.home
+forecast_days: 4
+show_details: false
