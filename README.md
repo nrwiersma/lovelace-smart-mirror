@@ -191,6 +191,8 @@ Coordinates use the SVG's `viewBox` (override with `width` and `height`).
 - Taps open more-info, or use `tap_action`.
 - Colours can be themed with `--smart-mirror-floorplan-{light,door,window,occupancy,alert,custom,off,unavailable}`.
 
+[examples/home.yaml](examples/home.yaml) is a full dashboard migrated from a looking-glass config, with [examples/home.svg](examples/home.svg) (walls and windows only) and every light and door placed as a marker.
+
 The visual editor shows the house and lets you place markers, drag them, and draw rooms corner by corner. Colour rules and tap actions are edited in the code editor.
 
 ## Fonts

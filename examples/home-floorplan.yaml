@@ -1,0 +1,140 @@
+type: custom:smart-mirror-floorplan
+floorplan: /local/floorplan.svg
+markers:
+  - entity: binary_sensor.back_door
+    kind: door
+    shape: rect
+    x: 223.6
+    y: 238.4
+    width: 15.7
+    height: 2
+  - entity: binary_sensor.veranda_door
+    kind: door
+    shape: rect
+    x: 73.3
+    y: 130.3
+    width: 31.4
+    height: 2
+  - entity: binary_sensor.front_door
+    kind: door
+    shape: rect
+    x: 234.8
+    y: 384.3
+    width: 25.1
+    height: 2
+  - entity: binary_sensor.kitchen_door
+    kind: door
+    shape: rect
+    x: 44.8
+    y: 417.7
+    width: 15.6
+    height: 2
+  - entity: binary_sensor.dining_room_door
+    kind: door
+    shape: rect
+    x: 14.3
+    y: 316.8
+    width: 2
+    height: 27.1
+  - entity: cover.garage_right_door
+    kind: door
+    shape: rect
+    x: 284.5
+    y: 419
+    width: 37
+    height: 2
+  - entity: cover.garage_left_door
+    kind: door
+    shape: rect
+    x: 327.5
+    y: 419
+    width: 37
+    height: 2
+  - entity: light.lounge_lamp_right
+    x: 190
+    y: 320.5
+    size: 12
+  - entity: light.lounge_lamp_left
+    x: 190
+    y: 249.5
+    size: 12
+  - entity: light.outside
+    x: 269
+    y: 215.5
+    size: 12
+  - entity: light.lounge_main
+    x: 162
+    y: 285.5
+    size: 12
+  - entity: light.kitchen
+    x: 100
+    y: 388.5
+    size: 12
+  - entity: light.entrance
+    x: 237
+    y: 352.5
+    size: 12
+  - entity: light.breezeway
+    x: 225
+    y: 278.5
+    size: 12
+  - entity: light.office
+    x: 277
+    y: 278.5
+    size: 12
+  - entity: light.hallway
+    x: 336
+    y: 331.5
+    size: 12
+  - entity: light.toilet
+    x: 276
+    y: 361.5
+    size: 12
+  - entity: light.bathroom
+    x: 315
+    y: 361.5
+    size: 12
+  - entity: light.study
+    x: 376
+    y: 361.5
+    size: 12
+  - entity: light.ensuite
+    x: 437
+    y: 361.5
+    size: 12
+  - entity: light.dining_room
+    x: 66
+    y: 320.5
+    size: 12
+  - entity: light.bar
+    x: 72
+    y: 211.5
+    size: 12
+  - entity: light.driveway
+    x: 359
+    y: 418.5
+    size: 12
+  - entity: light.bar_lamp
+    x: 29
+    y: 155.5
+    size: 12
+  - entity: light.bedroom
+    x: 475
+    y: 248.5
+    size: 12
+  - entity: light.closet
+    x: 489
+    y: 361.5
+    size: 12
+  - entity: light.veranda
+    x: 72
+    y: 73.5
+    size: 12
+  - entity: light.scullery
+    x: 35
+    y: 388.5
+    size: 12
+  - entity: light.laundry
+    x: 100
+    y: 438.5
+    size: 12

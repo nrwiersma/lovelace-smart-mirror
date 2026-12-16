@@ -1,0 +1,275 @@
+views:
+  - title: Mirror
+    type: custom:smart-mirror-layout
+    cards:
+      - type: custom:smart-mirror-weather
+        entity: weather.home
+        forecast_days: 4
+        view_layout:
+          region: top-left
+      - type: custom:smart-mirror-clock
+        time_zone: Africa/Johannesburg
+        view_layout:
+          region: top-right
+      - type: custom:smart-mirror-calendar
+        entities:
+          - calendar.south_africa_holidays
+          - calendar.my_calendar
+        max_days: 5
+        view_layout:
+          region: top-right
+      - type: custom:smart-mirror-gauge
+        gauge:
+          radius: 125
+          width: 45
+          gap: 90
+          spacing: 10
+        bars:
+          - entity: sensor.deye_sunsynk_sol_ark_load_power
+            min: -6000
+            max: 6000
+            origin: 0
+            reverse: true
+            color: "#73bf69"
+          - entity: sensor.deye_sunsynk_sol_ark_pv_power
+            min: -6000
+            max: 6000
+            origin: 0
+            reverse: true
+            color: "#ff9830"
+          - entity: sensor.deye_sunsynk_sol_ark_battery_power
+            min: -6000
+            max: 6000
+            origin: 0
+            reverse: true
+            color: "#5794f2"
+          - entity: sensor.deye_sunsynk_sol_ark_grid_power
+            min: -6000
+            max: 6000
+            origin: 0
+            reverse: true
+            color: "#f2495c"
+        secondary:
+          entity: sensor.deye_sunsynk_sol_ark_battery_state_of_charge
+          padding: 20
+          inset: 5
+          color: "#37c7ff"
+          color_rules:
+            - when: { lte: 20 }
+              color: "#f2495c"
+            - when: { lte: 40 }
+              color: "#ff9830"
+          track:
+            width: 30
+            color: "#282828"
+          icon:
+            icon: mdi:home-battery
+            color: "#c3c3c3"
+        center:
+          entity: sensor.deye_sunsynk_sol_ark_load_power
+          scale: 0.001
+          decimals: 2
+          unit: kW
+          segments:
+            - { type: integer, size: 70 }
+            - { type: fraction, size: 45, shift: 0 }
+            - { type: unit, size: 20, shift: 20 }
+        indicators:
+          - icon: mdi:transmission-tower-off
+            color: "#f2495c"
+            size: 28
+            when: { entity: sensor.deye_sunsynk_sol_ark_grid_frequency, lt: 10 }
+        view_layout:
+          region: bottom-left
+      - type: custom:smart-mirror-floorplan
+        floorplan: /local/floorplan.svg
+        markers:
+          - entity: binary_sensor.back_door
+            kind: door
+            shape: rect
+            x: 223.6
+            y: 238.4
+            width: 15.7
+            height: 2
+          - entity: binary_sensor.veranda_door
+            kind: door
+            shape: rect
+            x: 73.3
+            y: 130.3
+            width: 31.4
+            height: 2
+          - entity: binary_sensor.front_door
+            kind: door
+            shape: rect
+            x: 234.8
+            y: 384.3
+            width: 25.1
+            height: 2
+          - entity: binary_sensor.kitchen_door
+            kind: door
+            shape: rect
+            x: 44.8
+            y: 417.7
+            width: 15.6
+            height: 2
+          - entity: binary_sensor.dining_room_door
+            kind: door
+            shape: rect
+            x: 14.3
+            y: 316.8
+            width: 2
+            height: 27.1
+          - entity: cover.garage_right_door
+            kind: door
+            shape: rect
+            x: 284.5
+            y: 419
+            width: 37
+            height: 2
+          - entity: cover.garage_left_door
+            kind: door
+            shape: rect
+            x: 327.5
+            y: 419
+            width: 37
+            height: 2
+          - entity: light.lounge_lamp_right
+            x: 190
+            y: 320.5
+            size: 12
+          - entity: light.lounge_lamp_left
+            x: 190
+            y: 249.5
+            size: 12
+          - entity: light.outside
+            x: 269
+            y: 215.5
+            size: 12
+          - entity: light.lounge_main
+            x: 162
+            y: 285.5
+            size: 12
+          - entity: light.kitchen
+            x: 100
+            y: 388.5
+            size: 12
+          - entity: light.entrance
+            x: 237
+            y: 352.5
+            size: 12
+          - entity: light.breezeway
+            x: 225
+            y: 278.5
+            size: 12
+          - entity: light.office
+            x: 277
+            y: 278.5
+            size: 12
+          - entity: light.hallway
+            x: 336
+            y: 331.5
+            size: 12
+          - entity: light.toilet
+            x: 276
+            y: 361.5
+            size: 12
+          - entity: light.bathroom
+            x: 315
+            y: 361.5
+            size: 12
+          - entity: light.study
+            x: 376
+            y: 361.5
+            size: 12
+          - entity: light.ensuite
+            x: 437
+            y: 361.5
+            size: 12
+          - entity: light.dining_room
+            x: 66
+            y: 320.5
+            size: 12
+          - entity: light.bar
+            x: 72
+            y: 211.5
+            size: 12
+          - entity: light.driveway
+            x: 359
+            y: 418.5
+            size: 12
+          - entity: light.bar_lamp
+            x: 29
+            y: 155.5
+            size: 12
+          - entity: light.bedroom
+            x: 475
+            y: 248.5
+            size: 12
+          - entity: light.closet
+            x: 489
+            y: 361.5
+            size: 12
+          - entity: light.veranda
+            x: 72
+            y: 73.5
+            size: 12
+          - entity: light.scullery
+            x: 35
+            y: 388.5
+            size: 12
+          - entity: light.laundry
+            x: 100
+            y: 438.5
+            size: 12
+        view_layout:
+          region: bottom-center
+      - type: custom:smart-mirror-gauge
+        gauge:
+          radius: 100
+          width: 20
+          gap: 80
+          color: "#282828"
+          color_rules:
+            - when: { entity: binary_sensor.geyser_heating, state: "on" }
+              color: "#3d2d1d"
+        bars:
+          - entity: sensor.geyser_hot_water
+            min: 0
+            max: 100
+            color: "#5794f2"
+            color_rules:
+              - when: { entity: binary_sensor.geyser_heating, state: "on" }
+                color: "#ff9830"
+              - when: { lte: 30 }
+                color: "#f2495c"
+              - when: { lte: 50 }
+                color: "#ff9830"
+        secondary:
+          entity: sensor.reservoir_percentage
+          padding: 15
+          inset: 5
+          color: "#37c7ff"
+          color_rules:
+            - when: { lte: 30 }
+              color: "#f2495c"
+            - when: { lte: 50 }
+              color: "#ff9830"
+          track:
+            width: 15
+            color: "#282828"
+          icon:
+            icon: mdi:storage-tank
+            color: "#c3c3c3"
+        center:
+          entity: sensor.geyser_hot_water
+          unit: "%"
+          segments:
+            - { type: integer, size: 60 }
+            - { type: unit, size: 20, shift: 33 }
+        indicators:
+          - icon: mdi:alert
+            color: "#f2495c"
+            size: 28
+            when: { entity: binary_sensor.water_connected, state: "off" }
+        view_layout:
+          region: bottom-right
