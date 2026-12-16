@@ -543,7 +543,7 @@ var Le = class extends M {
 		this._config = e;
 	}
 	willUpdate(e) {
-		if (e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
+		if (e.has("lovelace") && this.toggleAttribute("edit-mode", !!this.lovelace?.editMode), e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
 	}
 	renderRegion(e, t) {
 		return T`<div class="region ${e.replace("-", " ")}">
@@ -572,6 +572,7 @@ var Le = class extends M {
       display: block;
       position: relative;
       box-sizing: border-box;
+      width: 100%;
       margin: 0 auto;
       height: calc(100vh - 120px);
       min-height: 100%;
@@ -593,6 +594,20 @@ var Le = class extends M {
       --ha-card-backdrop-filter: none;
       --primary-text-color: #fff;
       --secondary-text-color: #999;
+    }
+
+    :host([edit-mode]) {
+      cursor: auto;
+    }
+
+    :host([edit-mode]) .module {
+      outline: 2px dashed rgba(255, 255, 255, 0.5);
+      outline-offset: 4px;
+    }
+
+    :host([edit-mode]) .region {
+      min-width: 80px;
+      min-height: 40px;
     }
 
     .region {

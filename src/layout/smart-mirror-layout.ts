@@ -30,6 +30,9 @@ export class SmartMirrorLayout extends LitElement {
   }
 
   protected willUpdate(changed: PropertyValues): void {
+    if (changed.has('lovelace')) {
+      this.toggleAttribute('edit-mode', Boolean((this.lovelace as { editMode?: boolean } | undefined)?.editMode));
+    }
     if (changed.has('hass') || changed.has('lovelace')) {
       for (const card of this.cards) {
         (card as HTMLElement & { hass?: unknown }).hass = this.hass;
@@ -67,6 +70,7 @@ export class SmartMirrorLayout extends LitElement {
       display: block;
       position: relative;
       box-sizing: border-box;
+      width: 100%;
       margin: 0 auto;
       height: calc(100vh - 120px);
       min-height: 100%;
@@ -88,6 +92,20 @@ export class SmartMirrorLayout extends LitElement {
       --ha-card-backdrop-filter: none;
       --primary-text-color: #fff;
       --secondary-text-color: #999;
+    }
+
+    :host([edit-mode]) {
+      cursor: auto;
+    }
+
+    :host([edit-mode]) .module {
+      outline: 2px dashed rgba(255, 255, 255, 0.5);
+      outline-offset: 4px;
+    }
+
+    :host([edit-mode]) .region {
+      min-width: 80px;
+      min-height: 40px;
     }
 
     .region {
