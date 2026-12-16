@@ -31,7 +31,15 @@ views:
           region: top-left
 ```
 
-The view type is set in YAML (or the dashboard raw editor). The region is set per card in YAML.
+The view type is set in YAML (or the dashboard raw editor). The region is stored per card as `view_layout.region`.
+
+### Editing
+
+In edit mode the view shows every region as a labelled, dashed drop zone inside a scaled preview of the mirror (toggle landscape/portrait with the button above the preview; the choice is remembered in the browser).
+
+- Drag a card to reorder it within a region or move it to another region.
+- Use the **+** button in a region to add a card directly to it.
+- The edit, move and delete controls on each card work as in other views.
 
 See [examples/mirror.yaml](examples/mirror.yaml) for a complete view.
 
