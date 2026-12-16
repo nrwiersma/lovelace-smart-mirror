@@ -1,0 +1,36 @@
+type: custom:smart-mirror-floorplan
+floorplan: /local/house.svg
+rooms:
+  - name: Lounge
+    kind: occupancy
+    points: [[24, 24], [196, 24], [196, 136], [24, 136]]
+    entities:
+      - binary_sensor.lounge_motion
+  - name: Kitchen
+    kind: occupancy
+    points: [[204, 24], [376, 24], [376, 136], [204, 136]]
+    area: kitchen
+markers:
+  - entity: light.lounge
+    x: 110
+    y: 80
+    kind: light
+  - entity: light.kitchen
+    x: 290
+    y: 80
+    kind: light
+    size: 12
+  - entity: binary_sensor.front_door
+    x: 200
+    y: 20
+    kind: door
+    shape: rect
+    width: 40
+    height: 8
+  - entity: binary_sensor.back_window
+    x: 380
+    y: 80
+    kind: window
+    shape: rect
+    width: 8
+    height: 40

@@ -1,0 +1,4 @@
+type: custom:smart-mirror-clock
+time_format: hh:mm A
+date_format: ddd, D MMM YYYY
+time_zone: Europe/Amsterdam
