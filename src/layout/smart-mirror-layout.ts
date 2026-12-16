@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { groupByRegion } from './regions';
 import type { CardConfig, Region } from './regions';
@@ -29,9 +29,49 @@ export class SmartMirrorLayout extends LitElement {
     this._config = config;
   }
 
+  private editMode(): boolean {
+    return Boolean((this.lovelace as { editMode?: boolean } | undefined)?.editMode);
+  }
+
+  private editorLoaded = false;
+
+  private loadEditor(): void {
+    if (this.editorLoaded) return;
+    this.editorLoaded = true;
+
+    // hui-card-options is only registered once an editable view has been created.
+    const loader = document.createElement('hui-masonry-view') as HTMLElement & {
+      lovelace?: unknown;
+      willUpdate?: (changed: Map<string, unknown>) => void;
+    };
+    loader.lovelace = { editMode: true };
+    loader.willUpdate?.(new Map());
+  }
+
+  private cardElement(index: number): HTMLElement {
+    const card = this.cards[index] as HTMLElement & { editMode?: boolean };
+    if (!this.editMode()) {
+      card.editMode = false;
+      return card;
+    }
+
+    const wrapper = document.createElement('hui-card-options') as HTMLElement & Record<string, unknown>;
+    wrapper.hass = this.hass;
+    wrapper.lovelace = this.lovelace;
+    wrapper.path = [this.index, index];
+    card.editMode = true;
+    wrapper.appendChild(card);
+    return wrapper;
+  }
+
+  private addCard(): void {
+    this.dispatchEvent(new CustomEvent('ll-create-card'));
+  }
+
   protected willUpdate(changed: PropertyValues): void {
     if (changed.has('lovelace')) {
-      this.toggleAttribute('edit-mode', Boolean((this.lovelace as { editMode?: boolean } | undefined)?.editMode));
+      this.toggleAttribute('edit-mode', this.editMode());
+      if (this.editMode()) this.loadEditor();
     }
     if (changed.has('hass') || changed.has('lovelace')) {
       for (const card of this.cards) {
@@ -42,7 +82,7 @@ export class SmartMirrorLayout extends LitElement {
 
   private renderRegion(region: Region, indexes: number[]): TemplateResult {
     return html`<div class="region ${region.replace('-', ' ')}">
-      <div class="container">${indexes.map((i) => html`<div class="module">${this.cards[i]}</div>`)}</div>
+      <div class="container">${indexes.map((i) => html`<div class="module">${this.cardElement(i)}</div>`)}</div>
     </div>`;
   }
 
@@ -62,6 +102,11 @@ export class SmartMirrorLayout extends LitElement {
         ${this.renderRegion('bottom-center', only('bottom-center'))}
         ${this.renderRegion('bottom-right', only('bottom-right'))}
       </div>
+      ${this.editMode()
+        ? html`<ha-fab .label=${'Add card'} extended @click=${this.addCard}>
+            <ha-icon slot="icon" .icon=${'mdi:plus'}></ha-icon>
+          </ha-fab>`
+        : nothing}
     `;
   }
 
@@ -80,7 +125,6 @@ export class SmartMirrorLayout extends LitElement {
       font-weight: 400;
       font-size: 2em;
       line-height: 1.5em;
-      cursor: none;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
       --ha-card-background: transparent;
@@ -94,13 +138,11 @@ export class SmartMirrorLayout extends LitElement {
       --secondary-text-color: #999;
     }
 
-    :host([edit-mode]) {
-      cursor: auto;
-    }
-
-    :host([edit-mode]) .module {
-      outline: 2px dashed rgba(255, 255, 255, 0.5);
-      outline-offset: 4px;
+    ha-fab {
+      position: fixed;
+      right: calc(16px + env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 1;
     }
 
     :host([edit-mode]) .region {

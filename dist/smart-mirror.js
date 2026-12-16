@@ -527,7 +527,7 @@ function Ie(e) {
 // src/layout/smart-mirror-layout.ts
 var Le = class extends M {
 	constructor(...e) {
-		super(...e), this.cards = [];
+		super(...e), this.cards = [], this.editorLoaded = !1;
 	}
 	static {
 		this.properties = {
@@ -542,12 +542,30 @@ var Le = class extends M {
 	setConfig(e) {
 		this._config = e;
 	}
+	editMode() {
+		return !!this.lovelace?.editMode;
+	}
+	loadEditor() {
+		if (this.editorLoaded) return;
+		this.editorLoaded = !0;
+		let e = document.createElement("hui-masonry-view");
+		e.lovelace = { editMode: !0 }, e.willUpdate?.(/* @__PURE__ */ new Map());
+	}
+	cardElement(e) {
+		let t = this.cards[e];
+		if (!this.editMode()) return t.editMode = !1, t;
+		let n = document.createElement("hui-card-options");
+		return n.hass = this.hass, n.lovelace = this.lovelace, n.path = [this.index, e], t.editMode = !0, n.appendChild(t), n;
+	}
+	addCard() {
+		this.dispatchEvent(new CustomEvent("ll-create-card"));
+	}
 	willUpdate(e) {
-		if (e.has("lovelace") && this.toggleAttribute("edit-mode", !!this.lovelace?.editMode), e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
+		if (e.has("lovelace") && (this.toggleAttribute("edit-mode", this.editMode()), this.editMode() && this.loadEditor()), e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
 	}
 	renderRegion(e, t) {
 		return T`<div class="region ${e.replace("-", " ")}">
-      <div class="container">${t.map((e) => T`<div class="module">${this.cards[e]}</div>`)}</div>
+      <div class="container">${t.map((e) => T`<div class="module">${this.cardElement(e)}</div>`)}</div>
     </div>`;
 	}
 	render() {
@@ -564,6 +582,9 @@ var Le = class extends M {
         ${this.renderRegion("bottom-center", t("bottom-center"))}
         ${this.renderRegion("bottom-right", t("bottom-right"))}
       </div>
+      ${this.editMode() ? T`<ha-fab .label=${"Add card"} extended @click=${this.addCard}>
+            <ha-icon slot="icon" .icon=${"mdi:plus"}></ha-icon>
+          </ha-fab>` : O}
     `;
 	}
 	static {
@@ -582,7 +603,6 @@ var Le = class extends M {
       font-weight: 400;
       font-size: 2em;
       line-height: 1.5em;
-      cursor: none;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
       --ha-card-background: transparent;
@@ -596,13 +616,11 @@ var Le = class extends M {
       --secondary-text-color: #999;
     }
 
-    :host([edit-mode]) {
-      cursor: auto;
-    }
-
-    :host([edit-mode]) .module {
-      outline: 2px dashed rgba(255, 255, 255, 0.5);
-      outline-offset: 4px;
+    ha-fab {
+      position: fixed;
+      right: calc(16px + env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 1;
     }
 
     :host([edit-mode]) .region {
