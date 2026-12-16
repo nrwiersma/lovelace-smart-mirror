@@ -29,11 +29,11 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: ee, getPrototypeOf: p } = Object, m = globalThis, te = m.trustedTypes, ne = te ? te.emptyScript : "", re = m.reactiveElementPolyfillSupport, h = (e, t) => e, ie = {
+})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, ee = h.trustedTypes, te = ee ? ee.emptyScript : "", ne = h.reactiveElementPolyfillSupport, g = (e, t) => e, re = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? ne : null;
+				e = e ? te : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, ae = (e, t) => !l(e, t), oe = {
+}, ie = (e, t) => !l(e, t), ae = {
 	attribute: !0,
 	type: String,
-	converter: ie,
+	converter: re,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: ae
+	hasChanged: ie
 };
-Symbol.metadata ??= Symbol("metadata"), m.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var g = class extends HTMLElement {
+Symbol.metadata ??= Symbol("metadata"), h.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+var _ = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = oe) {
+	static createProperty(e, t = ae) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,17 +100,17 @@ var g = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? oe;
+		return this.elementProperties.get(e) ?? ae;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(h("elementProperties"))) return;
-		let e = p(this);
+		if (this.hasOwnProperty(g("elementProperties"))) return;
+		let e = m(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(h("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(h("properties"))) {
-			let e = this.properties, t = [...f(e), ...ee(e)];
+		if (this.hasOwnProperty(g("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(g("properties"))) {
+			let e = this.properties, t = [...f(e), ...p(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -171,14 +171,14 @@ var g = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? ie : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? re : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? ie : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? re : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +187,7 @@ var g = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? ae)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? ie)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,9 +251,9 @@ var g = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-g.elementStyles = [], g.shadowRootOptions = { mode: "open" }, g[h("elementProperties")] = /* @__PURE__ */ new Map(), g[h("finalized")] = /* @__PURE__ */ new Map(), re?.({ ReactiveElement: g }), (m.reactiveElementVersions ??= []).push("2.1.2");
+_.elementStyles = [], _.shadowRootOptions = { mode: "open" }, _[g("elementProperties")] = /* @__PURE__ */ new Map(), _[g("finalized")] = /* @__PURE__ */ new Map(), ne?.({ ReactiveElement: _ }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var _ = globalThis, se = (e) => e, v = _.trustedTypes, ce = v ? v.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, le = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, ue = "?" + y, de = `<${ue}>`, b = document, x = () => b.createComment(""), S = (e) => e === null || typeof e != "object" && typeof e != "function", fe = Array.isArray, pe = (e) => fe(e) || typeof e?.[Symbol.iterator] == "function", me = "[ 	\n\f\r]", C = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, he = /-->/g, ge = />/g, w = RegExp(`>|${me}(?:([^\\s"'>=/]+)(${me}*=${me}*(?:[^ 	
+var oe = globalThis, se = (e) => e, v = oe.trustedTypes, ce = v ? v.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, le = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, ue = "?" + y, de = `<${ue}>`, b = document, x = () => b.createComment(""), S = (e) => e === null || typeof e != "object" && typeof e != "function", fe = Array.isArray, pe = (e) => fe(e) || typeof e?.[Symbol.iterator] == "function", me = "[ 	\n\f\r]", C = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, he = /-->/g, ge = />/g, w = RegExp(`>|${me}(?:([^\\s"'>=/]+)(${me}*=${me}*(?:[^ 	
 \r"'\`<>=]|("|')|))|$)`, "g"), _e = /'/g, ve = /"/g, ye = /^(?:script|style|textarea|title)$/i, be = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
@@ -290,7 +290,7 @@ var Ce = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? De : r[1] === "?" ? Oe : r[1] === "@" ? ke : j
+						ctor: r[1] === "." ? Ee : r[1] === "?" ? De : r[1] === "@" ? Oe : M
 					}), i.removeAttribute(e);
 				} else e.startsWith(y) && (c.push({
 					type: 6,
@@ -350,7 +350,7 @@ var Te = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Ee(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ae(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new j(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ke(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = k.nextNode(), a++);
 		}
@@ -360,7 +360,7 @@ var Te = class {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Ee = class e {
+}, j = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -416,7 +416,7 @@ var Te = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, j = class {
+}, M = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -438,21 +438,21 @@ var Te = class {
 	j(e) {
 		e === O ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, De = class extends j {
+}, Ee = class extends M {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === O ? void 0 : e;
 	}
-}, Oe = class extends j {
+}, De = class extends M {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== O);
 	}
-}, ke = class extends j {
+}, Oe = class extends M {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
@@ -464,7 +464,7 @@ var Te = class {
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Ae = class {
+}, ke = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -474,16 +474,31 @@ var Te = class {
 	_$AI(e) {
 		A(this, e);
 	}
+}, Ae = {
+	M: le,
+	P: y,
+	A: ue,
+	C: 1,
+	L: Ce,
+	R: Te,
+	D: pe,
+	V: A,
+	I: j,
+	H: M,
+	N: De,
+	U: Oe,
+	B: Ee,
+	F: ke
 };
-(0, _.litHtmlPolyfillSupport)?.(we, Ee), (_.litHtmlVersions ??= []).push("3.3.3");
+(0, oe.litHtmlPolyfillSupport)?.(we, j), (oe.litHtmlVersions ??= []).push("3.3.3");
 var je = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Ee(t.insertBefore(x(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new j(t.insertBefore(x(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Me = globalThis, M = class extends g {
+}, Me = globalThis, N = class extends _ {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -505,9 +520,104 @@ var je = (e, t, n) => {
 		return D;
 	}
 };
-M._$litElement$ = !0, M.finalized = !0, Me.litElementHydrateSupport?.({ LitElement: M }), (0, Me.litElementPolyfillSupport)?.({ LitElement: M }), (Me.litElementVersions ??= []).push("4.2.2");
-// src/layout/regions.ts
-var Ne = [
+N._$litElement$ = !0, N.finalized = !0, Me.litElementHydrateSupport?.({ LitElement: N }), (0, Me.litElementPolyfillSupport)?.({ LitElement: N }), (Me.litElementVersions ??= []).push("4.2.2");
+// node_modules/lit-html/directive.js
+var Ne = {
+	ATTRIBUTE: 1,
+	CHILD: 2,
+	PROPERTY: 3,
+	BOOLEAN_ATTRIBUTE: 4,
+	EVENT: 5,
+	ELEMENT: 6
+}, Pe = (e) => (...t) => ({
+	_$litDirective$: e,
+	values: t
+}), Fe = class {
+	constructor(e) {}
+	get _$AU() {
+		return this._$AM._$AU;
+	}
+	_$AT(e, t, n) {
+		this._$Ct = e, this._$AM = t, this._$Ci = n;
+	}
+	_$AS(e, t) {
+		return this.update(e, t);
+	}
+	update(e, t) {
+		return this.render(...t);
+	}
+}, { I: Ie } = Ae, Le = (e) => e, Re = () => document.createComment(""), P = (e, t, n) => {
+	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
+	if (n === void 0) n = new Ie(r.insertBefore(Re(), i), r.insertBefore(Re(), i), e, e.options);
+	else {
+		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
+		if (o) {
+			let t;
+			n._$AQ?.(e), n._$AM = e, n._$AP !== void 0 && (t = e._$AU) !== a._$AU && n._$AP(t);
+		}
+		if (t !== i || o) {
+			let e = n._$AA;
+			for (; e !== t;) {
+				let t = Le(e).nextSibling;
+				Le(r).insertBefore(e, i), e = t;
+			}
+		}
+	}
+	return n;
+}, F = (e, t, n = e) => (e._$AI(t, n), e), ze = {}, Be = (e, t = ze) => e._$AH = t, Ve = (e) => e._$AH, He = (e) => {
+	e._$AR(), e._$AA.remove();
+}, Ue = (e, t, n) => {
+	let r = /* @__PURE__ */ new Map();
+	for (let i = t; i <= n; i++) r.set(e[i], i);
+	return r;
+}, We = Pe(class extends Fe {
+	constructor(e) {
+		if (super(e), e.type !== Ne.CHILD) throw Error("repeat() can only be used in text expressions");
+	}
+	dt(e, t, n) {
+		let r;
+		n === void 0 ? n = t : t !== void 0 && (r = t);
+		let i = [], a = [], o = 0;
+		for (let t of e) i[o] = r ? r(t, o) : o, a[o] = n(t, o), o++;
+		return {
+			values: a,
+			keys: i
+		};
+	}
+	render(e, t, n) {
+		return this.dt(e, t, n).values;
+	}
+	update(e, [t, n, r]) {
+		let i = Ve(e), { values: a, keys: o } = this.dt(t, n, r);
+		if (!Array.isArray(i)) return this.ut = o, a;
+		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
+		for (; d <= f && p <= m;) if (i[d] === null) d++;
+		else if (i[f] === null) f--;
+		else if (s[d] === o[p]) c[p] = F(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = F(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = F(i[d], a[m]), P(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = F(i[f], a[p]), P(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Ue(o, p, m), u = Ue(s, d, f)), l.has(s[d])) {
+			if (l.has(s[f])) {
+				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
+				if (n === null) {
+					let t = P(e, i[d]);
+					F(t, a[p]), c[p] = t;
+				} else c[p] = F(n, a[p]), P(e, i[d], n), i[t] = null;
+				p++;
+			} else He(i[f]), f--;
+		} else He(i[d]), d++;
+		for (; p <= m;) {
+			let t = P(e, c[m + 1]);
+			F(t, a[p]), c[p++] = t;
+		}
+		for (; d <= f;) {
+			let e = i[d++];
+			e !== null && He(e);
+		}
+		return this.ut = o, Be(e, c), D;
+	}
+}), Ge = [
 	"top-left",
 	"top-center",
 	"top-right",
@@ -515,19 +625,50 @@ var Ne = [
 	"bottom-left",
 	"bottom-center",
 	"bottom-right"
-], Pe = "middle-center";
-function Fe(e) {
+], Ke = "middle-center";
+function qe(e) {
 	let t = e?.view_layout?.region;
-	return Ne.includes(t ?? "") ? t : Pe;
+	return Ge.includes(t ?? "") ? t : Ke;
 }
-function Ie(e) {
-	let t = Object.fromEntries(Ne.map((e) => [e, []]));
-	return e.forEach((e, n) => t[Fe(e)].push(n)), t;
+function Je(e) {
+	let t = Object.fromEntries(Ge.map((e) => [e, []]));
+	return e.forEach((e, n) => t[qe(e)].push(n)), t;
+}
+// src/layout/move.ts
+function Ye(e, t, n, r) {
+	if (t < 0 || t >= e.length) return e;
+	let i = {
+		...e[t],
+		view_layout: {
+			...e[t].view_layout,
+			region: n
+		}
+	}, a = e.filter((e, n) => n !== t), o = Je(a)[n], s = a.length;
+	r < o.length ? s = o[Math.max(r, 0)] : o.length > 0 && (s = o[o.length - 1] + 1);
+	let c = [...a];
+	return c.splice(s, 0, i), c;
+}
+function Xe(e, t, n, r) {
+	return qe(e[t]) === n && Je(e)[n].indexOf(t) === r;
 }
 // src/layout/smart-mirror-layout.ts
-var Le = class extends M {
+var Ze = {
+	"top-left": "Top left",
+	"top-center": "Top center",
+	"top-right": "Top right",
+	"middle-center": "Middle",
+	"bottom-left": "Bottom left",
+	"bottom-center": "Bottom center",
+	"bottom-right": "Bottom right"
+}, Qe = {
+	delay: 100,
+	delayOnTouchOnly: !0,
+	direction: "vertical",
+	invertedSwapThreshold: .7,
+	group: "smart-mirror-card"
+}, $e = 1920, et = 1080, tt = "smart-mirror-orientation", nt = 200, rt = class extends N {
 	constructor(...e) {
-		super(...e), this.cards = [], this.editorLoaded = !1;
+		super(...e), this.cards = [], this._scale = 1, this._portrait = localStorage.getItem(tt) === "portrait", this._sortable = !!customElements.get("ha-sortable"), this.wrappers = /* @__PURE__ */ new WeakMap(), this.editorLoaded = !1;
 	}
 	static {
 		this.properties = {
@@ -536,40 +677,143 @@ var Le = class extends M {
 			narrow: { attribute: !1 },
 			index: { attribute: !1 },
 			cards: { attribute: !1 },
-			_config: { state: !0 }
+			_config: { state: !0 },
+			_scale: { state: !0 },
+			_portrait: { state: !0 },
+			_sortable: { state: !0 }
 		};
 	}
 	setConfig(e) {
 		this._config = e;
 	}
+	connectedCallback() {
+		super.connectedCallback(), this.resizeObserver = new ResizeObserver(() => this.updateScale()), this.resizeObserver.observe(this), this._sortable || customElements.whenDefined("ha-sortable").then(() => this._sortable = !0);
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.resizeObserver?.disconnect();
+	}
+	lovelaceView() {
+		return this.lovelace ?? {};
+	}
 	editMode() {
-		return !!this.lovelace?.editMode;
+		return !!this.lovelaceView().editMode;
+	}
+	stageSize() {
+		return this._portrait ? {
+			width: et,
+			height: $e
+		} : {
+			width: $e,
+			height: et
+		};
+	}
+	updateScale() {
+		if (!this.editMode()) return;
+		let { width: e, height: t } = this.stageSize(), n = Math.min(this.clientWidth / e, (window.innerHeight - nt) / t, 1);
+		n > 0 && Math.abs(n - this._scale) > .001 && (this._scale = n);
+	}
+	toggleOrientation() {
+		this._portrait = !this._portrait, localStorage.setItem(tt, this._portrait ? "portrait" : "landscape"), this.updateComplete.then(() => this.updateScale());
 	}
 	loadEditor() {
-		if (this.editorLoaded) return;
-		this.editorLoaded = !0;
-		let e = document.createElement("hui-masonry-view");
-		e.lovelace = { editMode: !0 }, e.willUpdate?.(/* @__PURE__ */ new Map());
+		if (!this.editorLoaded) {
+			this.editorLoaded = !0;
+			for (let e of ["hui-masonry-view", "hui-sections-view"]) try {
+				let t = document.createElement(e);
+				t.lovelace = { editMode: !0 }, t.willUpdate?.(/* @__PURE__ */ new Map());
+			} catch {}
+		}
 	}
 	cardElement(e) {
 		let t = this.cards[e];
 		if (!this.editMode()) return t.editMode = !1, t;
-		let n = document.createElement("hui-card-options");
-		return n.hass = this.hass, n.lovelace = this.lovelace, n.path = [this.index, e], t.editMode = !0, n.appendChild(t), n;
+		let n = this.wrappers.get(t);
+		return n || (n = document.createElement("hui-card-options"), this.wrappers.set(t, n)), n.hass = this.hass, n.lovelace = this.lovelace, n.path = [this.index, e], t.editMode = !0, t.parentElement !== n && n.appendChild(t), n;
 	}
-	addCard() {
-		this.dispatchEvent(new CustomEvent("ll-create-card"));
+	saveCards(e) {
+		let t = this.lovelaceView(), n = t.config?.views;
+		if (!t.config || !n || this.index === void 0) return;
+		let r = n.map((t, n) => n === this.index ? {
+			...t,
+			cards: e
+		} : t);
+		t.saveConfig?.({
+			...t.config,
+			views: r
+		});
+	}
+	currentCards() {
+		return this._config?.cards ?? [];
+	}
+	place(e, t, n) {
+		let r = this.currentCards();
+		e !== void 0 && Number.isInteger(e) && (Xe(r, e, t, n) || this.saveCards(Ye(r, e, t, n)));
+	}
+	onMoved(e, t, n) {
+		n.stopPropagation();
+		let { oldIndex: r, newIndex: i } = n.detail;
+		this.place(t[r], e, i);
+	}
+	onAdded(e, t) {
+		t.stopPropagation(), this.place(t.detail.data, e, t.detail.index);
+	}
+	onRemoved(e) {
+		e.stopPropagation();
+	}
+	addCard(e) {
+		this.pendingAdd = {
+			region: e,
+			count: this.currentCards().length
+		}, this.dispatchEvent(new CustomEvent("ll-create-card"));
+	}
+	applyPendingAdd() {
+		let e = this.pendingAdd;
+		if (!e) return;
+		let t = this.currentCards();
+		if (t.length < e.count) {
+			this.pendingAdd = void 0;
+			return;
+		}
+		if (t.length === e.count) return;
+		this.pendingAdd = void 0;
+		let n = t.length - 1;
+		t[n]?.view_layout?.region || this.saveCards(Ye(t, n, e.region, 1e400));
 	}
 	willUpdate(e) {
-		if (e.has("lovelace") && (this.toggleAttribute("edit-mode", this.editMode()), this.editMode() && this.loadEditor()), e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
+		if (e.has("lovelace") && (this.toggleAttribute("edit-mode", this.editMode()), this.editMode() ? (this.loadEditor(), this.updateScale()) : this.pendingAdd = void 0), e.has("hass") || e.has("lovelace")) for (let e of this.cards) e.hass = this.hass;
+	}
+	updated(e) {
+		e.has("_config") && this.applyPendingAdd(), e.has("_portrait") && this.updateScale();
+	}
+	renderModules(e) {
+		return this.editMode() ? T`${We(e, (e) => this.cards[e], (e) => T`<div class="module" .sortableData=${e}>${this.cardElement(e)}</div>`)}` : T`${e.map((e) => T`<div class="module">${this.cardElement(e)}</div>`)}`;
 	}
 	renderRegion(e, t) {
-		return T`<div class="region ${e.replace("-", " ")}">
-      <div class="container">${t.map((e) => T`<div class="module">${this.cardElement(e)}</div>`)}</div>
+		let n = `region ${e.replace("-", " ")}`;
+		if (!this.editMode()) return T`<div class=${n}><div class="container">${this.renderModules(t)}</div></div>`;
+		let r = T`<div class="container">
+      <div class="label">${Ze[e]}</div>
+      ${this.renderModules(t)}
+      <button class="add" title="Add card to ${Ze[e]}" @click=${() => this.addCard(e)}>
+        <ha-icon .icon=${"mdi:plus"}></ha-icon>
+      </button>
+    </div>`;
+		return T`<div class=${n}>
+      ${this._sortable ? T`<ha-sortable
+            draggable-selector=".module"
+            invert-swap
+            .rollback=${!1}
+            .options=${Qe}
+            @item-moved=${(n) => this.onMoved(e, t, n)}
+            @item-added=${(t) => this.onAdded(e, t)}
+            @item-removed=${this.onRemoved}
+          >
+            ${r}
+          </ha-sortable>` : r}
     </div>`;
 	}
-	render() {
-		let e = Ie(this._config?.cards ?? []), t = (t) => e[t].filter((e) => this.cards[e]);
+	renderStage() {
+		let e = Je(this._config?.cards ?? []), t = (t) => e[t].filter((e) => this.cards[e]);
 		return T`
       <div class="region top bar">
         ${this.renderRegion("top-left", t("top-left"))}
@@ -582,9 +826,21 @@ var Le = class extends M {
         ${this.renderRegion("bottom-center", t("bottom-center"))}
         ${this.renderRegion("bottom-right", t("bottom-right"))}
       </div>
-      ${this.editMode() ? T`<ha-fab .label=${"Add card"} extended @click=${this.addCard}>
-            <ha-icon slot="icon" .icon=${"mdi:plus"}></ha-icon>
-          </ha-fab>` : O}
+    `;
+	}
+	render() {
+		if (!this.editMode()) return T`<div class="viewport"><div class="stage">${this.renderStage()}</div></div>`;
+		let { width: e, height: t } = this.stageSize(), n = this._scale;
+		return T`
+      <div class="toolbar">
+        <span>Drag cards between regions, or use + to add one to a region.</span>
+        <button @click=${this.toggleOrientation}>${this._portrait ? "Portrait" : "Landscape"}</button>
+      </div>
+      <div class="viewport" style="width:${e * n}px;height:${t * n}px">
+        <div class="stage" style="width:${e}px;height:${t}px;transform:scale(${n})">
+          ${this.renderStage()}
+        </div>
+      </div>
     `;
 	}
 	static {
@@ -616,16 +872,107 @@ var Le = class extends M {
       --secondary-text-color: #999;
     }
 
-    ha-fab {
-      position: fixed;
-      right: calc(16px + env(safe-area-inset-right));
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      z-index: 1;
+    .viewport {
+      position: absolute;
+      inset: 0;
     }
 
-    :host([edit-mode]) .region {
-      min-width: 80px;
-      min-height: 40px;
+    .stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: top left;
+    }
+
+    :host([edit-mode]) {
+      height: auto;
+      min-height: 0;
+      padding-bottom: 24px;
+    }
+
+    :host([edit-mode]) .viewport {
+      position: relative;
+      inset: auto;
+      margin: 0 auto;
+      overflow: hidden;
+      outline: 1px solid #444;
+    }
+
+    :host([edit-mode]) .stage {
+      inset: auto;
+      top: 0;
+      left: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 16px;
+      font-size: 14px;
+      line-height: 20px;
+      font-family: Roboto, sans-serif;
+      color: #999;
+    }
+
+    .toolbar button {
+      font: inherit;
+      color: #fff;
+      background: transparent;
+      border: 1px solid #666;
+      border-radius: 16px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+
+    ha-sortable {
+      display: contents;
+    }
+
+    :host([edit-mode]) .container {
+      min-width: 240px;
+      min-height: 120px;
+      border: 2px dashed #555;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    :host([edit-mode]) .region.top .container,
+    :host([edit-mode]) .region.bottom .container {
+      margin: 8px;
+    }
+
+    .label {
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #777;
+      padding: 4px 12px;
+      pointer-events: none;
+    }
+
+    .add {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin: 12px auto;
+      font-size: 32px;
+      color: #fff;
+      background: transparent;
+      border: 2px dashed #888;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .add:hover {
+      border-style: solid;
+    }
+
+    .sortable-ghost {
+      opacity: 0.4;
     }
 
     .region {
@@ -708,10 +1055,10 @@ var Le = class extends M {
 	}
 };
 // src/layout/index.ts
-customElements.get("smart-mirror-layout") || customElements.define("smart-mirror-layout", Le);
+customElements.get("smart-mirror-layout") || customElements.define("smart-mirror-layout", rt);
 // src/cards/clock/format.ts
-var Re = /\[([^\]]*)\]|YYYY|YY|MMMM|MMM|MM|M|dddd|ddd|DD|D|HH|H|hh|h|mm|m|ss|s|A|a/g;
-function ze(e, t, n = {}) {
+var it = /\[([^\]]*)\]|YYYY|YY|MMMM|MMM|MM|M|dddd|ddd|DD|D|HH|H|hh|h|mm|m|ss|s|A|a/g;
+function at(e, t, n = {}) {
 	let { locale: r, timeZone: i } = n, a = (t) => {
 		let n = {};
 		for (let a of new Intl.DateTimeFormat(r, {
@@ -728,7 +1075,7 @@ function ze(e, t, n = {}) {
 		minute: "numeric",
 		second: "numeric"
 	}), c = Number(s.hour) % 24, l = String(c % 12 || 12), u = c >= 12;
-	return t.replace(Re, (e, t) => {
+	return t.replace(it, (e, t) => {
 		switch (e) {
 			case "YYYY": return s.year;
 			case "YY": return s.year.slice(-2);
@@ -755,7 +1102,7 @@ function ze(e, t, n = {}) {
 	});
 }
 // src/cards/clock/clock-card.ts
-var Be = "HH:mm", Ve = "dddd, MMMM D", He = class extends M {
+var ot = "HH:mm", st = "dddd, MMMM D", ct = class extends N {
 	constructor(...e) {
 		super(...e), this._now = /* @__PURE__ */ new Date();
 	}
@@ -794,8 +1141,8 @@ var Be = "HH:mm", Ve = "dddd, MMMM D", He = class extends M {
 		};
 		return T`
       <div class="clock">
-        <div class="time">${ze(this._now, this._config.time_format ?? Be, e)}</div>
-        <div class="date">${ze(this._now, this._config.date_format ?? Ve, e)}</div>
+        <div class="time">${at(this._now, this._config.time_format ?? ot, e)}</div>
+        <div class="date">${at(this._now, this._config.date_format ?? st, e)}</div>
       </div>
     `;
 	}
@@ -823,13 +1170,13 @@ var Be = "HH:mm", Ve = "dddd, MMMM D", He = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-clock") || customElements.define("smart-mirror-clock", He), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("smart-mirror-clock") || customElements.define("smart-mirror-clock", ct), window.customCards = window.customCards || [], window.customCards.push({
 	type: "smart-mirror-clock",
 	name: "Smart Mirror Clock",
 	description: "A large time with the date underneath, for smart mirrors."
 });
 // src/cards/weather/weather-editor.ts
-var Ue = [
+var lt = [
 	{
 		name: "entity",
 		required: !0,
@@ -847,11 +1194,11 @@ var Ue = [
 		name: "show_details",
 		selector: { boolean: {} }
 	}
-], We = {
+], ut = {
 	entity: "Weather entity",
 	forecast_days: "Forecast days",
 	show_details: "Show max, min and rain"
-}, Ge = class extends M {
+}, dt = class extends N {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -877,15 +1224,15 @@ var Ue = [
 		return T`<ha-form
       .hass=${this.hass}
       .data=${e}
-      .schema=${Ue}
-      .computeLabel=${(e) => We[e.name] ?? e.name}
+      .schema=${lt}
+      .computeLabel=${(e) => ut[e.name] ?? e.name}
       @value-changed=${this.changed}
     ></ha-form>`;
 	}
 };
-customElements.get("smart-mirror-weather-editor") || customElements.define("smart-mirror-weather-editor", Ge);
+customElements.get("smart-mirror-weather-editor") || customElements.define("smart-mirror-weather-editor", dt);
 // src/cards/weather/icons.ts
-var Ke = {
+var ft = {
 	clear: "data:image/svg+xml,%3Csvg id='weather-icon-clear' class='weather-icon weather-icon-white clear' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.st0%7Bfill:%23F4A71D;%7D%3C/style%3E%3Cg id='clear'%3E%3Cpath class='st0' d='M32.9 19.2c-.7 0-1.3-.6-1.3-1.3v-4.6c0-.7.6-1.3 1.3-1.3.7 0 1.3.6 1.3 1.3v4.6c0 .7-.6 1.3-1.3 1.3zM32.9 53.8c-.7 0-1.3-.6-1.3-1.3v-4.6c0-.7.6-1.3 1.3-1.3.7 0 1.3.6 1.3 1.3v4.6c0 .7-.6 1.3-1.3 1.3zM17.9 34.2h-4.6c-.7 0-1.3-.6-1.3-1.3 0-.7.6-1.3 1.3-1.3h4.6c.7 0 1.3.6 1.3 1.3 0 .7-.6 1.3-1.3 1.3zM52.5 34.2h-4.6c-.7 0-1.3-.6-1.3-1.3 0-.7.6-1.3 1.3-1.3h4.6c.7 0 1.3.6 1.3 1.3 0 .7-.6 1.3-1.3 1.3zM44 23.5c-.3 0-.7-.1-.9-.4-.5-.5-.5-1.4 0-1.9l3.2-3.2c.5-.5 1.4-.5 1.9 0s.5 1.4 0 1.9L45 23.1c-.3.3-.7.4-1 .4zM19.1 48.4c-.3 0-.7-.1-.9-.4-.5-.5-.5-1.4 0-1.9l3.2-3.2c.5-.5 1.4-.5 1.9 0s.5 1.4 0 1.9L20 48c-.2.3-.6.4-.9.4zM47.2 48.2c-.3 0-.7-.1-.9-.4l-3.2-3.2c-.5-.5-.5-1.4 0-1.9s1.4-.5 1.9 0l3.2 3.2c.5.5.5 1.4 0 1.9-.3.3-.6.4-1 .4zM22.3 23.7c-.3 0-.7-.1-.9-.4l-3.2-3.2c-.5-.5-.5-1.4 0-1.9s1.4-.5 1.9 0l3.2 3.2c.5.5.5 1.4 0 1.9-.3.3-.6.4-1 .4zM32.9 24.5c4.6 0 8.4 3.8 8.4 8.4 0 4.6-3.8 8.4-8.4 8.4-4.6 0-8.4-3.8-8.4-8.4 0-4.6 3.8-8.4 8.4-8.4m0-2.7c-6.1 0-11.1 5-11.1 11.1S26.8 44 32.9 44 44 39 44 32.9s-5-11.1-11.1-11.1z'/%3E%3C/g%3E%3C/svg%3E",
 	cloudy: "data:image/svg+xml,%3Csvg id='weather-icon-cloudy' class='weather-icon weather-icon-white cloudy' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.st0%7Bfill:%23FFFFFF;%7D%3C/style%3E%3Cpath class='st0' d='M49.7 50.2H16.8c-5.6 0-10.2-4.6-10.2-10.2 0-4.4 2.9-8.3 7-9.7V30c0-5.1 4.2-9.3 9.3-9.3 1.3 0 2.5.3 3.7.8 2.5-3.7 6.6-6 11.2-6 7.4 0 13.4 6 13.4 13.4 0 .8-.1 1.6-.2 2.4 4.7.6 8.3 4.6 8.3 9.4-.1 5.2-4.4 9.5-9.6 9.5zM22.9 23.4c-3.6 0-6.6 3-6.6 6.6 0 .3 0 .7.1 1.1l.2 1.3-1.3.2c-3.5.7-6.1 3.8-6.1 7.4 0 4.2 3.4 7.5 7.5 7.5h32.9c3.8 0 6.8-3.1 6.8-6.8 0-3.8-3.1-6.8-6.8-6.8h-.3l-2 .1.6-1.9c.3-1.1.5-2.2.5-3.3 0-5.9-4.8-10.7-10.7-10.7-4 0-7.6 2.2-9.5 5.7l-.7 1.3-1.2-.7c-1-.7-2.2-1-3.4-1z' id='cloudy'/%3E%3C/svg%3E",
 	fog: "data:image/svg+xml,%3Csvg id='weather-icon-fog' class='weather-icon weather-icon-white fog' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.st0%7Bfill:%23FFFFFF;%7D%3C/style%3E%3Cg id='fog'%3E%3Cpath class='st0' d='M41.7 38.5c-3.2 0-6.1-.9-8.7-2.7-7.2-5.1-13.2-5.3-19.6-.9-.5.3-1.1.2-1.4-.3-.3-.5-.2-1.1.3-1.4 7.1-4.9 14.1-4.6 21.9.9 6.2 4.4 13.3 1.9 18.2-1 .5-.3 1.1-.1 1.4.4.3.5.1 1.1-.4 1.4-4 2.4-8 3.6-11.7 3.6z'/%3E%3Cpath class='st0' d='M41.7 46.3c-3.2 0-6.1-.9-8.7-2.7-7.2-5.1-13.2-5.3-19.6-.9-.5.3-1.1.2-1.4-.3-.3-.5-.2-1.1.3-1.4 7.1-4.9 14.1-4.6 21.9.9 6.2 4.3 13.3 1.9 18.2-1 .5-.3 1.1-.1 1.4.4.3.5.1 1.1-.4 1.4-4 2.4-8 3.6-11.7 3.6zM41.7 30.8c-3.2 0-6.1-.9-8.7-2.7-7.2-5.1-13.2-5.3-19.6-.9-.5.3-1.1.2-1.4-.3-.3-.5-.2-1.1.3-1.4 7.1-4.9 14.1-4.6 21.9.9 6.2 4.4 13.3 1.9 18.2-1 .5-.3 1.1-.1 1.4.4.3.5.1 1.1-.4 1.4-4 2.4-8 3.6-11.7 3.6z'/%3E%3C/g%3E%3C/svg%3E",
@@ -897,7 +1244,7 @@ var Ke = {
 	tstorms: "data:image/svg+xml,%3Csvg id='weather-icon-tstorms' class='weather-icon weather-icon-white tstorms' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.st0%7Bfill:%232885C7;%7D .st1%7Bfill:%23F4A71D;%7D .st2%7Bfill:%23FFFFFF;%7D%3C/style%3E%3Cg id='tstorms'%3E%3Cpath class='st0' d='M19.7 53c-.2 0-.4 0-.6-.1-.7-.3-.9-1.1-.6-1.8l2.8-5.8c.3-.7 1.1-.9 1.8-.6.7.3.9 1.1.6 1.8l-2.8 5.8c-.3.4-.7.7-1.2.7zM13.1 53c-.2 0-.4 0-.6-.1-.7-.3-.9-1.1-.6-1.8l2.8-5.8c.3-.7 1.1-.9 1.8-.6.7.3.9 1.1.6 1.8l-2.8 5.8c-.2.4-.7.7-1.2.7zM46.8 53c-.2 0-.4 0-.6-.1-.7-.3-.9-1.1-.6-1.8l2.8-5.8c.3-.7 1.1-.9 1.8-.6.7.3.9 1.1.6 1.8L48 52.3c-.2.4-.7.7-1.2.7zM40.2 53c-.2 0-.4 0-.6-.1-.7-.3-.9-1.1-.6-1.8l2.8-5.8c.3-.7 1.1-.9 1.8-.6.7.3.9 1.1.6 1.8l-2.8 5.8c-.2.4-.7.7-1.2.7z'/%3E%3Cpath class='st1' d='M27.7 59.3c-.2 0-.5-.1-.7-.2-.6-.4-.8-1.2-.4-1.8l7.9-13.1h-8.3L35.5 31c.4-.6 1.2-.7 1.8-.3.6.4.7 1.3.3 1.9l-6.4 9.1h7.9L28.8 58.6c-.2.4-.7.7-1.1.7z'/%3E%3Cpath class='st2' d='M50.9 22.3c.1-.8.2-1.6.2-2.4 0-7.4-6-13.4-13.4-13.4-4.5 0-8.7 2.3-11.2 6-1.1-.5-2.4-.8-3.6-.8-5.1 0-9.3 4.2-9.3 9.3v.3c-4.1 1.4-7 5.2-7 9.7 0 5.6 4.6 10.2 10.2 10.2h5c1.6 0 1.5-2.6 0-2.6h-5c-4.2 0-7.5-3.4-7.5-7.5 0-3.6 2.5-6.7 6.1-7.4l1.3-.2-.2-1.3c-.1-.4-.1-.8-.1-1.1 0-3.6 3-6.6 6.6-6.6 1.2 0 2.4.3 3.5 1l1.2.7.7-1.3c1.9-3.5 5.5-5.7 9.5-5.7 5.9 0 10.7 4.8 10.7 10.7 0 1.1-.2 2.2-.5 3.3l-.8 1.8 2.1-.1h.3c3.8 0 6.8 3.1 6.8 6.8 0 3.8-3.1 6.8-6.8 6.8H44c-1.7 0-2 2.6 0 2.6h5.7c5.2 0 9.5-4.3 9.5-9.5 0-4.7-3.7-8.7-8.3-9.3z'/%3E%3C/g%3E%3C/svg%3E",
 	unknown: "data:image/svg+xml,%3Csvg id='weather-icon-unknown' class='weather-icon weather-icon-white unknown' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.st0%7Bfill:%23FFFFFF;%7D%3C/style%3E%3Cg id='unknown'%3E%3Cpath class='st0' d='M49.7 50H16.8c-5.6 0-10.2-4.6-10.2-10.2 0-4.4 2.9-8.3 7-9.7v-.3c0-5.1 4.2-9.3 9.3-9.3 1.3 0 2.5.3 3.6.8 2.5-3.7 6.6-6 11.2-6 7.4 0 13.4 6 13.4 13.4 0 .8-.1 1.6-.2 2.4 4.7.6 8.3 4.6 8.3 9.4 0 5.2-4.3 9.5-9.5 9.5zM22.9 23.2c-3.6 0-6.6 3-6.6 6.6 0 .3 0 .7.1 1.1l.2 1.3-1.3.2c-3.5.7-6.1 3.8-6.1 7.4 0 4.2 3.4 7.5 7.5 7.5h32.9c3.8 0 6.8-3.1 6.8-6.8 0-3.8-3.1-6.8-6.8-6.8h-.3l-2 .1.6-1.9c.3-1.1.5-2.2.5-3.3 0-5.9-4.8-10.7-10.7-10.7-4 0-7.6 2.2-9.5 5.7l-.7 1.2-1.2-.7c-1-.6-2.2-.9-3.4-.9z'/%3E%3Cpath class='st0' d='M33.9 39.5c-.7 0-1.3-.6-1.3-1.3 0-1.9.1-3.2 1.6-4.8l.9-.9c1.2-1.2 1.9-2 1.8-3.1-.1-1.2-.7-1.9-2-2.2-1-.3-2.3.1-3 .9-.4.4-.6 1.1-.6 1.8.1.7-.5 1.4-1.2 1.4s-1.4-.5-1.4-1.2c-.1-1.3.4-2.8 1.3-3.7 1.4-1.5 3.7-2.2 5.7-1.7 2.3.6 3.8 2.4 3.9 4.7.1 2.3-1.4 3.8-2.6 5l-.8.8c-.8.9-.9 1.5-.9 3.1-.1.6-.7 1.2-1.4 1.2z'/%3E%3Cellipse class='st0' cx='33.9' cy='43.3' rx='1.4' ry='1.4'/%3E%3Cpath class='st0' d='M33.9 45.2c-1 0-1.9-.8-1.9-1.9 0-1 .8-1.9 1.9-1.9 1 0 1.9.9 1.9 1.9 0 1-.8 1.9-1.9 1.9zm0-2.8c-.5 0-.8.4-.8.8 0 .5.4.8.8.8.5 0 .8-.4.8-.8.1-.4-.3-.8-.8-.8z'/%3E%3C/g%3E%3C/svg%3E",
 	"night-clear": "data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3C!-- Generator: Adobe Illustrator 21.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0) --%3E%3Csvg version='1.1' id='Layer_4' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 64 64' style='enable-background:new 0 0 64 64;' xml:space='preserve'%3E%3Cstyle type='text/css'%3E .st0%7Bfill:%2372B8D4;%7D%0A%3C/style%3E%3Cpath class='st0' d='M50.5,35.1C39,35.1,26.3,26,32.1,11.2l0,0c-12.4-0.1-20.9,10-20.9,20.8c0,11.5,9.3,20.9,20.9,20.9 c10.5,0,19.2-7.6,20.7-17.7C52.8,35.1,51.3,35.1,50.5,35.1z M32.4,49.8c-9.9,0-17.9-8-17.9-17.9c0-8.2,5.8-15.1,13.3-17.3l0,0.1 c-1.8,12.5,7.1,23,20.7,24.2l0,0C45,45.7,40.2,49.5,32.4,49.8z'/%3E%3C/svg%3E%0A"
-}, qe = {
+}, pt = {
 	"clear-night": "night-clear",
 	cloudy: "cloudy",
 	exceptional: "unknown",
@@ -914,19 +1261,19 @@ var Ke = {
 	windy: "mostlycloudy",
 	"windy-variant": "mostlycloudy"
 };
-function Je(e) {
-	return e && qe[e] || "unknown";
+function mt(e) {
+	return e && pt[e] || "unknown";
 }
-function Ye(e) {
+function ht(e) {
 	return !!((e.attributes.supported_features ?? 0) & 1);
 }
-function N(e) {
+function gt(e) {
 	return e === void 0 ? "--" : String(Math.round(e));
 }
-function Xe(e) {
+function _t(e) {
 	return e === void 0 ? "--" : String(Math.round(e)).padStart(2, "0");
 }
-function Ze(e, t, n = /* @__PURE__ */ new Date()) {
+function vt(e, t, n = /* @__PURE__ */ new Date()) {
 	let r = new Date(n);
 	r.setHours(0, 0, 0, 0);
 	let i = e.filter((e) => {
@@ -939,7 +1286,7 @@ function Ze(e, t, n = /* @__PURE__ */ new Date()) {
 	};
 }
 // src/cards/weather/weather-card.ts
-var Qe = 3, $e = class extends M {
+var yt = 3, bt = class extends N {
 	constructor(...e) {
 		super(...e), this._forecast = [];
 	}
@@ -977,7 +1324,7 @@ var Qe = 3, $e = class extends M {
 	}
 	subscribe() {
 		let e = this.entity(), t = this._config?.entity;
-		this.isConnected && this.hass && e && t && this._subscribedTo !== t && (this.unsubscribe(), this._subscribedTo = t, Ye(e) ? this._unsubscribe = this.hass.connection.subscribeMessage((e) => this._forecast = e.forecast ?? [], {
+		this.isConnected && this.hass && e && t && this._subscribedTo !== t && (this.unsubscribe(), this._subscribedTo = t, ht(e) ? this._unsubscribe = this.hass.connection.subscribeMessage((e) => this._forecast = e.forecast ?? [], {
 			type: "weather/subscribe_forecast",
 			forecast_type: "daily",
 			entity_id: t
@@ -993,15 +1340,15 @@ var Qe = 3, $e = class extends M {
 		let e = this._config, t = this.entity();
 		if (!e) return O;
 		if (!t) return T`<div class="error">Entity not found: ${e.entity}</div>`;
-		let { today: n, upcoming: r } = Ze(this._forecast, e.forecast_days ?? Qe), i = t.attributes.temperature_unit ?? "", a = t.attributes.precipitation_unit ?? "mm", o = e.show_details ?? !0;
+		let { today: n, upcoming: r } = vt(this._forecast, e.forecast_days ?? yt), i = t.attributes.temperature_unit ?? "", a = t.attributes.precipitation_unit ?? "mm", o = e.show_details ?? !0;
 		return T`
       <div class="weather">
         <div class="current">
-          <img class="icon" src=${Ke[Je(t.state)]} alt=${t.state} />
-          <span class="temp">${Xe(t.attributes.temperature)}<sup>&deg;</sup></span>
+          <img class="icon" src=${ft[mt(t.state)]} alt=${t.state} />
+          <span class="temp">${_t(t.attributes.temperature)}<sup>&deg;</sup></span>
           ${o && n ? T`<span class="info">
-                <div><span class="type">Max:</span> ${N(n.temperature)}<span class="unit">${i}</span></div>
-                <div><span class="type">Min:</span> ${N(n.templow)}<span class="unit">${i}</span></div>
+                <div><span class="type">Max:</span> ${gt(n.temperature)}<span class="unit">${i}</span></div>
+                <div><span class="type">Min:</span> ${gt(n.templow)}<span class="unit">${i}</span></div>
                 <div>
                   <span class="type">Rain:</span> ${Math.round(n.precipitation ?? 0)}<span class="unit">${a}</span>
                 </div>
@@ -1010,9 +1357,9 @@ var Qe = 3, $e = class extends M {
         ${r.length ? T`<div class="forecast">
               ${r.map((e) => T`<span>
                   <div class="day">${this.dayName(e)}</div>
-                  <img class="icon" src=${Ke[Je(e.condition)]} alt=${e.condition ?? ""} />
+                  <img class="icon" src=${ft[mt(e.condition)]} alt=${e.condition ?? ""} />
                   <div class="temp-range">
-                    ${N(e.temperature)}<sup>&deg;</sup> - ${N(e.templow)}<sup>&deg;</sup>
+                    ${gt(e.temperature)}<sup>&deg;</sup> - ${gt(e.templow)}<sup>&deg;</sup>
                   </div>
                 </span>`)}
             </div>` : O}
@@ -1099,14 +1446,14 @@ var Qe = 3, $e = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-weather") || customElements.define("smart-mirror-weather", $e), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("smart-mirror-weather") || customElements.define("smart-mirror-weather", bt), window.customCards = window.customCards || [], window.customCards.push({
 	type: "smart-mirror-weather",
 	name: "Smart Mirror Weather",
 	description: "Current weather and a daily forecast from a Home Assistant weather entity, for smart mirrors.",
 	preview: !0
 });
 // src/cards/calendar/calendar-editor.ts
-var et = [
+var xt = [
 	{
 		name: "entities",
 		required: !0,
@@ -1131,11 +1478,11 @@ var et = [
 			mode: "box"
 		} }
 	}
-], tt = {
+], St = {
 	entities: "Calendars",
 	max_days: "Days to show",
 	max_events: "Maximum events"
-}, nt = class extends M {
+}, Ct = class extends N {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -1161,15 +1508,15 @@ var et = [
 		return T`<ha-form
       .hass=${this.hass}
       .data=${e}
-      .schema=${et}
-      .computeLabel=${(e) => tt[e.name] ?? e.name}
+      .schema=${xt}
+      .computeLabel=${(e) => St[e.name] ?? e.name}
       @value-changed=${this.changed}
     ></ha-form>`;
 	}
 };
-customElements.get("smart-mirror-calendar-editor") || customElements.define("smart-mirror-calendar-editor", nt);
+customElements.get("smart-mirror-calendar-editor") || customElements.define("smart-mirror-calendar-editor", Ct);
 // src/cards/calendar/events.ts
-function rt(e) {
+function wt(e) {
 	let t = typeof e == "string" ? e : e.dateTime ?? e.date ?? "", n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
 	return n ? {
 		date: new Date(Number(n[1]), Number(n[2]) - 1, Number(n[3])),
@@ -1179,27 +1526,27 @@ function rt(e) {
 		isAllDay: !1
 	};
 }
-function it(e) {
+function Tt(e) {
 	return new Date(e.getFullYear(), e.getMonth(), e.getDate()).getTime();
 }
-function at(e, t) {
-	let n = it(t);
+function Et(e, t) {
+	let n = Tt(t);
 	return e.map((e) => {
-		let t = rt(e.start);
+		let t = wt(e.start);
 		return {
 			title: e.summary ?? "",
 			start: t.date,
 			isAllDay: t.isAllDay,
-			isToday: it(t.date) <= n
+			isToday: Tt(t.date) <= n
 		};
 	}).filter((e) => !Number.isNaN(e.start.getTime()));
 }
-function ot(e, t) {
+function Dt(e, t) {
 	let n = [...e].sort((e, t) => e.start.getTime() - t.start.getTime());
 	return t > 0 ? n.slice(0, t) : n;
 }
 // src/cards/calendar/calendar-card.ts
-var st = 5, ct = 20, lt = 18e5, ut = 6e4, dt = 864e5, ft = class extends M {
+var Ot = 5, kt = 20, At = 18e5, jt = 6e4, Mt = 864e5, Nt = class extends N {
 	constructor(...e) {
 		super(...e), this._events = [], this._now = /* @__PURE__ */ new Date();
 	}
@@ -1230,7 +1577,7 @@ var st = 5, ct = 20, lt = 18e5, ut = 6e4, dt = 864e5, ft = class extends M {
 		return 4;
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._refreshTimer = window.setInterval(() => this.load(!0), lt), this._renderTimer = window.setInterval(() => this._now = /* @__PURE__ */ new Date(), ut), this.load();
+		super.connectedCallback(), this._refreshTimer = window.setInterval(() => this.load(!0), At), this._renderTimer = window.setInterval(() => this._now = /* @__PURE__ */ new Date(), jt), this.load();
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._refreshTimer), window.clearInterval(this._renderTimer);
@@ -1241,10 +1588,10 @@ var st = 5, ct = 20, lt = 18e5, ut = 6e4, dt = 864e5, ft = class extends M {
 	async load(e = !1) {
 		let t = this._config;
 		if (!this.isConnected || !this.hass || !t) return;
-		let n = t.entities.join(",") + `|${t.max_days ?? st}`;
+		let n = t.entities.join(",") + `|${t.max_days ?? Ot}`;
 		if (!e && this._loadedKey === n) return;
 		this._loadedKey = n;
-		let r = /* @__PURE__ */ new Date(), i = new Date(r.getFullYear(), r.getMonth(), r.getDate()), a = new Date(i.getTime() + ((t.max_days ?? st) + 1) * dt), o = `?start=${encodeURIComponent(i.toISOString())}&end=${encodeURIComponent(a.toISOString())}`;
+		let r = /* @__PURE__ */ new Date(), i = new Date(r.getFullYear(), r.getMonth(), r.getDate()), a = new Date(i.getTime() + ((t.max_days ?? Ot) + 1) * Mt), o = `?start=${encodeURIComponent(i.toISOString())}&end=${encodeURIComponent(a.toISOString())}`;
 		try {
 			let e = await Promise.all(t.entities.map((e) => this.hass.callApi("GET", `calendars/${e}${o}`)));
 			this._events = e.flat();
@@ -1266,7 +1613,7 @@ var st = 5, ct = 20, lt = 18e5, ut = 6e4, dt = 864e5, ft = class extends M {
 	render() {
 		let e = this._config;
 		if (!e) return O;
-		let t = ot(at(this._events, this._now), e.max_events ?? ct);
+		let t = Dt(Et(this._events, this._now), e.max_events ?? kt);
 		if (!t.length) return T`<div class="empty">No upcoming events</div>`;
 		let n = this.hass?.locale?.language;
 		return T`<table>
@@ -1329,52 +1676,52 @@ var st = 5, ct = 20, lt = 18e5, ut = 6e4, dt = 864e5, ft = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-calendar") || customElements.define("smart-mirror-calendar", ft), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("smart-mirror-calendar") || customElements.define("smart-mirror-calendar", Nt), window.customCards = window.customCards || [], window.customCards.push({
 	type: "smart-mirror-calendar",
 	name: "Smart Mirror Calendar",
 	description: "Upcoming events from Home Assistant calendars, for smart mirrors.",
 	preview: !0
 });
 // src/cards/gauge/editor.ts
-var P = (e) => ({
+var Pt = (e) => ({
 	name: e,
 	selector: { entity: {} }
-}), F = (e, t = {}) => ({
+}), I = (e, t = {}) => ({
 	name: e,
 	selector: { number: {
 		mode: "box",
 		step: "any",
 		...t
 	} }
-}), I = (e) => ({
-	name: e,
-	selector: { text: { type: "color" } }
 }), L = (e) => ({
 	name: e,
+	selector: { text: { type: "color" } }
+}), R = (e) => ({
+	name: e,
 	selector: { text: {} }
-}), pt = [{
+}), Ft = [{
 	type: "grid",
 	name: "",
 	schema: [
-		F("radius"),
-		F("width"),
-		F("gap", {
+		I("radius"),
+		I("width"),
+		I("gap", {
 			min: 0,
 			max: 359
 		}),
-		F("rotation"),
-		F("spacing"),
-		I("color")
+		I("rotation"),
+		I("spacing"),
+		L("color")
 	]
-}], mt = [
-	P("entity"),
-	L("attribute"),
+}], It = [
+	Pt("entity"),
+	R("attribute"),
 	{
 		type: "grid",
 		name: "",
 		schema: [
-			F("min"),
-			F("max"),
+			I("min"),
+			I("max"),
 			{
 				name: "origin_mode",
 				selector: { select: {
@@ -1395,51 +1742,51 @@ var P = (e) => ({
 					]
 				} }
 			},
-			F("origin_value"),
+			I("origin_value"),
 			{
 				name: "reverse",
 				selector: { boolean: {} }
 			},
-			F("width"),
-			I("color")
+			I("width"),
+			L("color")
 		]
 	}
-], ht = [
-	P("entity"),
-	L("attribute"),
+], Lt = [
+	Pt("entity"),
+	R("attribute"),
 	{
 		type: "grid",
 		name: "",
 		schema: [
-			F("min"),
-			F("max"),
-			F("padding"),
-			F("width"),
-			I("color"),
+			I("min"),
+			I("max"),
+			I("padding"),
+			I("width"),
+			L("color"),
 			{
 				name: "reverse",
 				selector: { boolean: {} }
 			}
 		]
 	}
-], gt = [
-	P("entity"),
-	L("attribute"),
+], Rt = [
+	Pt("entity"),
+	R("attribute"),
 	{
 		type: "grid",
 		name: "",
 		schema: [
-			F("scale"),
-			F("decimals", {
+			I("scale"),
+			I("decimals", {
 				min: 0,
 				max: 6,
 				step: 1
 			}),
-			L("unit"),
-			I("color")
+			R("unit"),
+			L("color")
 		]
 	}
-], _t = {
+], zt = {
 	entity: "Entity",
 	attribute: "Attribute",
 	radius: "Radius",
@@ -1458,17 +1805,17 @@ var P = (e) => ({
 	decimals: "Decimals",
 	unit: "Unit"
 };
-function vt(e) {
+function Bt(e) {
 	let t = e.origin, n = { ...e };
 	return delete n.origin, typeof t == "number" ? (n.origin_mode = "value", n.origin_value = t) : n.origin_mode = t === "centre" || t === "center" ? "centre" : "min", n;
 }
-function yt(e) {
+function Vt(e) {
 	let t = { ...e }, n = t.origin_mode;
 	return delete t.origin_mode, delete t.origin_value, n === "value" ? t.origin = e.origin_value ?? 0 : n === "centre" && (t.origin = "centre"), t;
 }
-var bt = class extends M {
+var Ht = class extends N {
 	constructor(...e) {
-		super(...e), this._config = {}, this._label = (e) => _t[e.name] ?? e.name;
+		super(...e), this._config = {}, this._label = (e) => zt[e.name] ?? e.name;
 	}
 	static {
 		this.properties = {
@@ -1507,7 +1854,7 @@ var bt = class extends M {
 	}
 	_setBar(e, t) {
 		let n = [...this._config.bars ?? []];
-		n[e] = this._prune(yt(t)), this._fire({
+		n[e] = this._prune(Vt(t)), this._fire({
 			...this._config,
 			bars: n
 		});
@@ -1549,7 +1896,7 @@ var bt = class extends M {
 		if (!this.hass) return O;
 		let e = this._config.bars ?? [];
 		return T`
-      ${this._section("gauge", pt, "Gauge")}
+      ${this._section("gauge", Ft, "Gauge")}
       <ha-expansion-panel outlined .header=${"Bars"}>
         ${e.map((e, t) => T`
             <div class="bar">
@@ -1569,8 +1916,8 @@ var bt = class extends M {
               </div>
               <ha-form
                 .hass=${this.hass}
-                .data=${vt(e)}
-                .schema=${mt}
+                .data=${Bt(e)}
+                .schema=${It}
                 .computeLabel=${this._label}
                 @value-changed=${(e) => this._setBar(t, e.detail.value)}
               ></ha-form>
@@ -1581,8 +1928,8 @@ var bt = class extends M {
       <ha-formfield .label=${"Secondary bar"}>
         <ha-switch .checked=${this._config.secondary !== void 0} @change=${(e) => this._toggleSecondary(new CustomEvent("x", { detail: { value: e.target.checked } }))}></ha-switch>
       </ha-formfield>
-      ${this._config.secondary ? this._section("secondary", ht, "Secondary bar") : O}
-      ${this._section("center", gt, "Centre display")}
+      ${this._config.secondary ? this._section("secondary", Lt, "Secondary bar") : O}
+      ${this._section("center", Rt, "Centre display")}
       <p class="hint">
         Colour rules, indicators, the secondary icon and label, and centre segments are edited in the code editor.
       </p>
@@ -1610,210 +1957,210 @@ var bt = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-gauge-editor") || customElements.define("smart-mirror-gauge-editor", bt);
-var R = (e) => Math.round(e * 1e3) / 1e3;
-function xt(e) {
+customElements.get("smart-mirror-gauge-editor") || customElements.define("smart-mirror-gauge-editor", Ht);
+var z = (e) => Math.round(e * 1e3) / 1e3;
+function Ut(e) {
 	return e * Math.PI / 180;
 }
-function z(e, t, n, r) {
-	let i = xt(r);
+function B(e, t, n, r) {
+	let i = Ut(r);
 	return {
 		x: e + n * Math.cos(i),
 		y: t + n * Math.sin(i)
 	};
 }
-function St(e) {
+function Wt(e) {
 	return e.arc ? e.arc : {
 		start: 90 + e.gap / 2 + e.rotation,
 		sweep: 360 - e.gap
 	};
 }
-function Ct(e) {
+function Gt(e) {
 	let t = Math.sign(e.sweep) || 1, n = 360 - Math.abs(e.sweep);
 	return e.start - n / 2 * t;
 }
-function wt(e, t) {
+function Kt(e, t) {
 	let n = Math.sign(e.sweep) || 1, r = 360 - Math.abs(e.sweep) - 2 * t;
 	return r < 5 ? null : {
 		start: e.start - n * t,
 		sweep: -n * r
 	};
 }
-function Tt(e, t, n, r) {
+function qt(e, t, n, r) {
 	let i = (e - t) / (n - t);
 	return r ? Math.min(1, Math.max(0, i)) : i;
 }
-function Et(e, t, n) {
+function Jt(e, t, n) {
 	let r = n ? 1 - t : t;
 	return e.start + e.sweep * r;
 }
-function Dt(e, t, n) {
-	return e === "min" ? 0 : e === "centre" ? .5 : Tt(e, t, n, !0);
+function Yt(e, t, n) {
+	return e === "min" ? 0 : e === "centre" ? .5 : qt(e, t, n, !0);
 }
-function Ot(e, t, n) {
-	let r = Et(e, Dt(t.origin, t.min, t.max), t.reverse), i = Et(e, Tt(n, t.min, t.max, t.clamp), t.reverse);
+function Xt(e, t, n) {
+	let r = Jt(e, Yt(t.origin, t.min, t.max), t.reverse), i = Jt(e, qt(n, t.min, t.max, t.clamp), t.reverse);
 	return {
 		start: r,
 		sweep: Math.max(-360, Math.min(360, i - r))
 	};
 }
-function kt(e, t, n, r, i) {
+function Zt(e, t, n, r, i) {
 	if (Math.abs(i) < .01) return "";
-	let a = +(i > 0), o = z(e, t, n, r);
+	let a = +(i > 0), o = B(e, t, n, r);
 	if (Math.abs(i) >= 359.99) {
-		let s = z(e, t, n, r + i / 2), c = z(e, t, n, r + i);
-		return `M ${R(o.x)} ${R(o.y)} A ${n} ${n} 0 1 ${a} ${R(s.x)} ${R(s.y)} A ${n} ${n} 0 1 ${a} ${R(c.x)} ${R(c.y)}`;
+		let s = B(e, t, n, r + i / 2), c = B(e, t, n, r + i);
+		return `M ${z(o.x)} ${z(o.y)} A ${n} ${n} 0 1 ${a} ${z(s.x)} ${z(s.y)} A ${n} ${n} 0 1 ${a} ${z(c.x)} ${z(c.y)}`;
 	}
-	let s = z(e, t, n, r + i), c = +(Math.abs(i) > 180);
-	return `M ${R(o.x)} ${R(o.y)} A ${n} ${n} 0 ${c} ${a} ${R(s.x)} ${R(s.y)}`;
+	let s = B(e, t, n, r + i), c = +(Math.abs(i) > 180);
+	return `M ${z(o.x)} ${z(o.y)} A ${n} ${n} 0 ${c} ${a} ${z(s.x)} ${z(s.y)}`;
 }
 // src/cards/gauge/config.ts
-var B = class extends Error {};
-function V(e, t) {
+var V = class extends Error {};
+function H(e, t) {
 	if (e == null) return {};
-	if (typeof e != "object" || Array.isArray(e)) throw new B(`${t} must be an object`);
+	if (typeof e != "object" || Array.isArray(e)) throw new V(`${t} must be an object`);
 	return e;
 }
-function H(e, t) {
+function U(e, t) {
 	if (e == null) return [];
-	if (!Array.isArray(e)) throw new B(`${t} must be a list`);
-	return e.map((e, n) => V(e, `${t}[${n}]`));
+	if (!Array.isArray(e)) throw new V(`${t} must be a list`);
+	return e.map((e, n) => H(e, `${t}[${n}]`));
 }
-function U(e, t, n) {
+function W(e, t, n) {
 	if (e == null || e === "") return t;
 	let r = Number(e);
-	if (!Number.isFinite(r)) throw new B(`${n} must be a number`);
+	if (!Number.isFinite(r)) throw new V(`${n} must be a number`);
 	return r;
 }
-function W(e, t) {
-	return e == null || e === "" ? void 0 : U(e, 0, t);
-}
 function G(e, t) {
+	return e == null || e === "" ? void 0 : W(e, 0, t);
+}
+function K(e, t) {
 	return typeof e == "string" && e !== "" ? e : t;
 }
-function At(e, t) {
-	return H(e, t).map((e, n) => {
-		if (typeof e.color != "string") throw new B(`${t}[${n}].color is required`);
+function Qt(e, t) {
+	return U(e, t).map((e, n) => {
+		if (typeof e.color != "string") throw new V(`${t}[${n}].color is required`);
 		return {
-			when: V(e.when, `${t}[${n}].when`),
+			when: H(e.when, `${t}[${n}].when`),
 			color: e.color
 		};
 	});
 }
-function jt(e, t) {
-	return e == null || e === "min" ? "min" : e === "centre" || e === "center" ? "centre" : U(e, 0, t);
+function $t(e, t) {
+	return e == null || e === "min" ? "min" : e === "centre" || e === "center" ? "centre" : W(e, 0, t);
 }
-function Mt(e, t, n) {
-	if (typeof e.entity != "string" || e.entity === "") throw new B(`${t}.entity is required`);
-	let r = U(e.min, 0, `${t}.min`), i = U(e.max, 100, `${t}.max`);
-	if (r === i) throw new B(`${t}.min and ${t}.max must differ`);
+function en(e, t, n) {
+	if (typeof e.entity != "string" || e.entity === "") throw new V(`${t}.entity is required`);
+	let r = W(e.min, 0, `${t}.min`), i = W(e.max, 100, `${t}.max`);
+	if (r === i) throw new V(`${t}.min and ${t}.max must differ`);
 	return {
 		entity: e.entity,
 		attribute: typeof e.attribute == "string" && e.attribute !== "" ? e.attribute : void 0,
 		min: r,
 		max: i,
-		origin: jt(e.origin, `${t}.origin`),
+		origin: $t(e.origin, `${t}.origin`),
 		reverse: e.reverse === !0,
 		clamp: e.clamp !== !1,
-		color: G(e.color, n),
-		color_rules: At(e.color_rules, `${t}.color_rules`)
+		color: K(e.color, n),
+		color_rules: Qt(e.color_rules, `${t}.color_rules`)
 	};
 }
-function Nt(e, t) {
+function tn(e, t) {
 	if (e == null) return;
-	let n = V(e, t);
-	if (typeof n.icon != "string" || n.icon === "") throw new B(`${t}.icon is required`);
+	let n = H(e, t);
+	if (typeof n.icon != "string" || n.icon === "") throw new V(`${t}.icon is required`);
 	return {
 		icon: n.icon,
-		x: W(n.x, `${t}.x`),
-		y: W(n.y, `${t}.y`),
-		size: U(n.size, 24, `${t}.size`),
-		color: G(n.color, "#ffffff")
+		x: G(n.x, `${t}.x`),
+		y: G(n.y, `${t}.y`),
+		size: W(n.size, 24, `${t}.size`),
+		color: K(n.color, "#ffffff")
 	};
 }
-function Pt(e, t) {
+function nn(e, t) {
 	if (e == null) return;
-	let n = V(e, t);
+	let n = H(e, t);
 	return {
-		x: W(n.x, `${t}.x`),
-		y: W(n.y, `${t}.y`),
-		size: U(n.size, 15, `${t}.size`),
-		color: G(n.color, "#ffffff"),
-		decimals: U(n.decimals, 0, `${t}.decimals`),
+		x: G(n.x, `${t}.x`),
+		y: G(n.y, `${t}.y`),
+		size: W(n.size, 15, `${t}.size`),
+		color: K(n.color, "#ffffff"),
+		decimals: W(n.decimals, 0, `${t}.decimals`),
 		unit: typeof n.unit == "string" ? n.unit : void 0
 	};
 }
-function Ft(e) {
-	let t = V(e, "gauge"), n = U(t.gap, 80, "gauge.gap");
-	if (n < 0 || n >= 360) throw new B("gauge.gap must be in [0, 360)");
+function rn(e) {
+	let t = H(e, "gauge"), n = W(t.gap, 80, "gauge.gap");
+	if (n < 0 || n >= 360) throw new V("gauge.gap must be in [0, 360)");
 	let r;
 	if (t.arc !== void 0 && t.arc !== null) {
-		let e = V(t.arc, "gauge.arc");
+		let e = H(t.arc, "gauge.arc");
 		r = {
-			start: U(e.start, 0, "gauge.arc.start"),
-			sweep: U(e.sweep, 0, "gauge.arc.sweep")
+			start: W(e.start, 0, "gauge.arc.start"),
+			sweep: W(e.sweep, 0, "gauge.arc.sweep")
 		};
 	}
-	let i = G(t.linecap, "round");
+	let i = K(t.linecap, "round");
 	if (![
 		"butt",
 		"round",
 		"square"
-	].includes(i)) throw new B("gauge.linecap must be butt, round or square");
+	].includes(i)) throw new V("gauge.linecap must be butt, round or square");
 	return {
-		radius: U(t.radius, 100, "gauge.radius"),
-		width: U(t.width, 20, "gauge.width"),
+		radius: W(t.radius, 100, "gauge.radius"),
+		width: W(t.width, 20, "gauge.width"),
 		gap: n,
-		rotation: U(t.rotation, 0, "gauge.rotation"),
+		rotation: W(t.rotation, 0, "gauge.rotation"),
 		arc: r,
-		color: G(t.color, "#282828"),
-		color_rules: At(t.color_rules, "gauge.color_rules"),
-		spacing: U(t.spacing, 10, "gauge.spacing"),
+		color: K(t.color, "#282828"),
+		color_rules: Qt(t.color_rules, "gauge.color_rules"),
+		spacing: W(t.spacing, 10, "gauge.spacing"),
 		linecap: i
 	};
 }
-function It(e) {
-	let t = H(e, "bars");
-	if (t.length === 0) throw new B("bars must contain at least one bar");
+function an(e) {
+	let t = U(e, "bars");
+	if (t.length === 0) throw new V("bars must contain at least one bar");
 	return t.map((e, t) => ({
-		...Mt(e, `bars[${t}]`, "#5794f2"),
-		radius: W(e.radius, `bars[${t}].radius`),
-		width: U(e.width, 5, `bars[${t}].width`)
+		...en(e, `bars[${t}]`, "#5794f2"),
+		radius: G(e.radius, `bars[${t}].radius`),
+		width: W(e.width, 5, `bars[${t}].width`)
 	}));
 }
-function Lt(e, t) {
+function on(e, t) {
 	if (e == null) return;
-	let n = V(e, "secondary"), r = V(n.track, "secondary.track"), i = U(n.padding, 10, "secondary.padding");
-	if (wt(St(t), i) === null) throw new B("secondary does not fit: gauge.gap minus 2 x padding must be at least 5 degrees");
-	let a = U(r.width, 15, "secondary.track.width"), o = U(n.inset, 3, "secondary.inset");
+	let n = H(e, "secondary"), r = H(n.track, "secondary.track"), i = W(n.padding, 10, "secondary.padding");
+	if (Kt(Wt(t), i) === null) throw new V("secondary does not fit: gauge.gap minus 2 x padding must be at least 5 degrees");
+	let a = W(r.width, 15, "secondary.track.width"), o = W(n.inset, 3, "secondary.inset");
 	return {
-		...Mt(n, "secondary", "#37c7ff"),
+		...en(n, "secondary", "#37c7ff"),
 		padding: i,
-		radius: W(n.radius, "secondary.radius"),
-		width: U(n.width, Math.max(1, a - 2 * o), "secondary.width"),
+		radius: G(n.radius, "secondary.radius"),
+		width: W(n.width, Math.max(1, a - 2 * o), "secondary.width"),
 		track: {
 			width: a,
-			color: G(r.color, "#1e1e1e"),
-			color_rules: At(r.color_rules, "secondary.track.color_rules")
+			color: K(r.color, "#1e1e1e"),
+			color_rules: Qt(r.color_rules, "secondary.track.color_rules")
 		},
-		icon: Nt(n.icon, "secondary.icon"),
-		label: Pt(n.label, "secondary.label")
+		icon: tn(n.icon, "secondary.icon"),
+		label: nn(n.label, "secondary.label")
 	};
 }
-function Rt(e, t, n) {
-	if (e != null) return H(e, "center.segments").map((e, t) => {
-		let n = G(e.type, "");
+function sn(e, t, n) {
+	if (e != null) return U(e, "center.segments").map((e, t) => {
+		let n = K(e.type, "");
 		if (![
 			"integer",
 			"fraction",
 			"unit",
 			"text"
-		].includes(n)) throw new B(`center.segments[${t}].type must be integer, fraction, unit or text`);
+		].includes(n)) throw new V(`center.segments[${t}].type must be integer, fraction, unit or text`);
 		return {
 			type: n,
 			text: typeof e.text == "string" ? e.text : void 0,
-			size: U(e.size, 20, `center.segments[${t}].size`),
-			shift: U(e.shift, 0, `center.segments[${t}].shift`),
+			size: W(e.size, 20, `center.segments[${t}].size`),
+			shift: W(e.shift, 0, `center.segments[${t}].shift`),
 			color: typeof e.color == "string" ? e.color : void 0
 		};
 	});
@@ -1832,56 +2179,56 @@ function Rt(e, t, n) {
 		shift: 0
 	}), r;
 }
-function zt(e) {
-	let t = V(e, "center"), n = U(t.decimals, 0, "center.decimals");
-	if (n < 0 || !Number.isInteger(n)) throw new B("center.decimals must be a non-negative integer");
-	let r = G(t.rounding, "floor");
-	if (r !== "floor" && r !== "round") throw new B("center.rounding must be floor or round");
+function cn(e) {
+	let t = H(e, "center"), n = W(t.decimals, 0, "center.decimals");
+	if (n < 0 || !Number.isInteger(n)) throw new V("center.decimals must be a non-negative integer");
+	let r = K(t.rounding, "floor");
+	if (r !== "floor" && r !== "round") throw new V("center.rounding must be floor or round");
 	let i = typeof t.unit == "string" && t.unit !== "" ? t.unit : void 0;
 	return {
 		entity: typeof t.entity == "string" && t.entity !== "" ? t.entity : void 0,
 		attribute: typeof t.attribute == "string" && t.attribute !== "" ? t.attribute : void 0,
-		scale: U(t.scale, 1, "center.scale"),
+		scale: W(t.scale, 1, "center.scale"),
 		decimals: n,
 		rounding: r,
 		unit: i,
-		color: G(t.color, "#ffffff"),
-		segments: Rt(t.segments, n, i !== void 0)
+		color: K(t.color, "#ffffff"),
+		segments: sn(t.segments, n, i !== void 0)
 	};
 }
-function Bt(e) {
-	return H(e, "indicators").map((e, t) => ({
-		...Nt(e, `indicators[${t}]`),
-		when: V(e.when, `indicators[${t}].when`)
+function ln(e) {
+	return U(e, "indicators").map((e, t) => ({
+		...tn(e, `indicators[${t}]`),
+		when: H(e.when, `indicators[${t}].when`)
 	}));
 }
-function Vt(e) {
+function un(e) {
 	if (e == null) return;
-	let t = V(e, "action");
-	if (typeof t.action != "string") throw new B("action.action is required");
+	let t = H(e, "action");
+	if (typeof t.action != "string") throw new V("action.action is required");
 	return t;
 }
-function Ht(e) {
-	let t = V(e, "config"), n = Ft(t.gauge), r;
+function dn(e) {
+	let t = H(e, "config"), n = rn(t.gauge), r;
 	if (t.view !== void 0 && t.view !== null) {
-		let e = V(t.view, "view");
+		let e = H(t.view, "view");
 		if (r = {
-			width: U(e.width, 0, "view.width"),
-			height: U(e.height, 0, "view.height")
-		}, r.width <= 0 || r.height <= 0) throw new B("view.width and view.height must be positive");
+			width: W(e.width, 0, "view.width"),
+			height: W(e.height, 0, "view.height")
+		}, r.width <= 0 || r.height <= 0) throw new V("view.width and view.height must be positive");
 	}
 	return {
 		type: typeof t.type == "string" ? t.type : void 0,
 		view: r,
 		gauge: n,
-		bars: It(t.bars),
-		secondary: Lt(t.secondary, n),
-		center: zt(t.center),
-		indicators: Bt(t.indicators),
-		tap_action: Vt(t.tap_action)
+		bars: an(t.bars),
+		secondary: on(t.secondary, n),
+		center: cn(t.center),
+		indicators: ln(t.indicators),
+		tap_action: un(t.tap_action)
 	};
 }
-function Ut(e) {
+function fn(e) {
 	let t = /* @__PURE__ */ new Set(), n = (e) => e.forEach((e) => e.when.entity && t.add(e.when.entity));
 	n(e.gauge.color_rules);
 	for (let r of e.bars) t.add(r.entity), n(r.color_rules);
@@ -1890,69 +2237,69 @@ function Ut(e) {
 	return [...t];
 }
 // src/cards/gauge/conditions.ts
-var Wt = ["unavailable", "unknown"];
-function Gt(e, t, n) {
+var pn = ["unavailable", "unknown"];
+function mn(e, t, n) {
 	let r = e.states[t];
 	if (!r) return;
 	let i = n ? r.attributes[n] : r.state;
-	if (i != null && !(typeof i == "string" && Wt.includes(i))) return i;
+	if (i != null && !(typeof i == "string" && pn.includes(i))) return i;
 }
-function K(e, t, n) {
-	let r = Gt(e, t, n);
+function q(e, t, n) {
+	let r = mn(e, t, n);
 	if (r === void 0) return;
 	let i = typeof r == "number" ? r : parseFloat(String(r));
 	return Number.isFinite(i) ? i : void 0;
 }
-function Kt(e, t, n, r) {
+function hn(e, t, n, r) {
 	let i = e.entity ?? n, a = e.entity ? e.attribute : e.attribute ?? r;
 	if (!i) return !1;
-	let o = Gt(t, i, a);
+	let o = mn(t, i, a);
 	if (e.unavailable !== void 0 && o === void 0 !== e.unavailable || e.state !== void 0 && (o === void 0 || String(o) !== e.state) || e.state_not !== void 0 && (o === void 0 || String(o) === e.state_not)) return !1;
 	if (e.gt === void 0 && e.gte === void 0 && e.lt === void 0 && e.lte === void 0 && e.eq === void 0 && e.between === void 0 && e.outside === void 0) return !0;
-	let s = K(t, i, a);
+	let s = q(t, i, a);
 	return !(s === void 0 || e.gt !== void 0 && !(s > e.gt) || e.gte !== void 0 && !(s >= e.gte) || e.lt !== void 0 && !(s < e.lt) || e.lte !== void 0 && !(s <= e.lte) || e.eq !== void 0 && s !== e.eq || e.between && !(s >= e.between[0] && s <= e.between[1]) || e.outside && !(s < e.outside[0] || s > e.outside[1]));
 }
-function q(e, t, n, r, i) {
-	for (let t of e) if (Kt(t.when, n, r, i)) return t.color;
+function J(e, t, n, r, i) {
+	for (let t of e) if (hn(t.when, n, r, i)) return t.color;
 	return t;
 }
 // src/cards/gauge/layout.ts
-var qt = .78, Jt = .4, Yt = 15, Xt = .36, Zt = "—";
-function Qt(e) {
+var gn = .78, _n = .4, vn = 15, yn = .36, bn = "—";
+function xn(e) {
 	let t = e.bars.length;
 	return e.bars.map((n, r) => n.radius ?? e.gauge.radius + ((t - 1) / 2 - r) * e.gauge.spacing);
 }
-function $t(e) {
+function Sn(e) {
 	if (e.view) return e.view;
-	let t = e.gauge, n = Qt(e), r = t.radius + t.width / 2;
+	let t = e.gauge, n = xn(e), r = t.radius + t.width / 2;
 	if (e.bars.forEach((e, t) => {
 		r = Math.max(r, n[t] + e.width / 2);
 	}), e.secondary) {
 		let n = e.secondary;
 		r = Math.max(r, (n.radius ?? t.radius) + n.track.width / 2);
 	}
-	let i = Math.ceil(2 * (r + Yt));
+	let i = Math.ceil(2 * (r + vn));
 	return {
 		width: i,
 		height: i
 	};
 }
-function en(e, t) {
+function Cn(e, t) {
 	let n = e.center, r = Math.abs(t * n.scale), i = 10 ** n.decimals, a = n.rounding === "round" ? Math.round(r * i) : Math.floor(r * i + 1e-9), o = Math.floor(a / i), s = String(a % i).padStart(n.decimals, "0");
 	return {
 		integer: (t * n.scale < 0 && a !== 0 ? "-" : "") + String(o),
 		fraction: s
 	};
 }
-function tn(e, t) {
-	let n = e.center, r = n.segments[0]?.size ?? 20, i = K(t, n.entity ?? e.bars[0].entity, n.entity ? n.attribute : n.attribute ?? e.bars[0].attribute);
+function wn(e, t) {
+	let n = e.center, r = n.segments[0]?.size ?? 20, i = q(t, n.entity ?? e.bars[0].entity, n.entity ? n.attribute : n.attribute ?? e.bars[0].attribute);
 	if (i === void 0) return [{
-		text: Zt,
+		text: bn,
 		size: r,
 		dy: 0,
 		color: n.color
 	}];
-	let a = en(e, i), o = [], s = 0;
+	let a = Cn(e, i), o = [], s = 0;
 	for (let e of n.segments) {
 		let t;
 		switch (e.type) {
@@ -1976,9 +2323,9 @@ function tn(e, t) {
 	}
 	return o;
 }
-function J(e, t, n, r, i, a) {
+function Y(e, t, n, r, i, a) {
 	return {
-		path: kt(e, t, n, a.start, a.sweep),
+		path: Zt(e, t, n, a.start, a.sweep),
 		start: a.start,
 		sweep: a.sweep,
 		radius: n,
@@ -1986,37 +2333,37 @@ function J(e, t, n, r, i, a) {
 		color: i
 	};
 }
-function nn(e, t) {
-	let n = e.gauge, { width: r, height: i } = $t(e), a = r / 2, o = i / 2, s = St(n), c = Ct(s), l = e.bars[0], u = {
+function Tn(e, t) {
+	let n = e.gauge, { width: r, height: i } = Sn(e), a = r / 2, o = i / 2, s = Wt(n), c = Gt(s), l = e.bars[0], u = {
 		width: r,
 		height: i,
 		linecap: n.linecap,
-		track: J(a, o, n.radius, n.width, q(n.color_rules, n.color, t, l.entity, l.attribute), s),
+		track: Y(a, o, n.radius, n.width, J(n.color_rules, n.color, t, l.entity, l.attribute), s),
 		bars: [],
 		center: {
 			x: a,
-			y: o + (e.center.segments[0]?.size ?? 20) * Xt,
+			y: o + (e.center.segments[0]?.size ?? 20) * yn,
 			runs: []
 		},
 		indicators: []
-	}, d = Qt(e);
+	}, d = xn(e);
 	e.bars.forEach((e, n) => {
-		let r = K(t, e.entity, e.attribute), i = q(e.color_rules, e.color, t, e.entity, e.attribute), c = r === void 0 ? {
+		let r = q(t, e.entity, e.attribute), i = J(e.color_rules, e.color, t, e.entity, e.attribute), c = r === void 0 ? {
 			start: s.start,
 			sweep: 0
-		} : Ot(s, e, r);
-		u.bars.push(J(a, o, d[n], e.width, i, c));
+		} : Xt(s, e, r);
+		u.bars.push(Y(a, o, d[n], e.width, i, c));
 	});
 	let f = e.secondary;
 	if (f) {
-		let e = wt(s, f.padding), r = f.radius ?? n.radius;
-		u.secondaryTrack = J(a, o, r, f.track.width, q(f.track.color_rules, f.track.color, t, f.entity, f.attribute), e);
-		let i = K(t, f.entity, f.attribute), l = i === void 0 ? {
+		let e = Kt(s, f.padding), r = f.radius ?? n.radius;
+		u.secondaryTrack = Y(a, o, r, f.track.width, J(f.track.color_rules, f.track.color, t, f.entity, f.attribute), e);
+		let i = q(t, f.entity, f.attribute), l = i === void 0 ? {
 			start: e.start,
 			sweep: 0
-		} : Ot(e, f, i);
-		if (u.secondaryBar = J(a, o, r, f.width, q(f.color_rules, f.color, t, f.entity, f.attribute), l), f.icon) {
-			let e = z(a, o, n.radius * qt, c);
+		} : Xt(e, f, i);
+		if (u.secondaryBar = Y(a, o, r, f.width, J(f.color_rules, f.color, t, f.entity, f.attribute), l), f.icon) {
+			let e = B(a, o, n.radius * gn, c);
 			u.secondaryIcon = {
 				icon: f.icon.icon,
 				x: f.icon.x === void 0 ? e.x : a + f.icon.x,
@@ -2026,31 +2373,31 @@ function nn(e, t) {
 			};
 		}
 		if (f.label && i !== void 0) {
-			let e = z(a, o, r, c), t = 10 ** f.label.decimals;
+			let e = B(a, o, r, c), t = 10 ** f.label.decimals;
 			u.secondaryLabel = {
 				text: `${(Math.round(i * t) / t).toFixed(f.label.decimals)}${f.label.unit ?? ""}`,
 				x: f.label.x === void 0 ? e.x : a + f.label.x,
-				y: f.label.y === void 0 ? e.y + f.label.size * Xt : o + f.label.y,
+				y: f.label.y === void 0 ? e.y + f.label.size * yn : o + f.label.y,
 				size: f.label.size,
 				color: f.label.color
 			};
 		}
 	}
-	u.center.runs = tn(e, t);
-	let ee = e.indicators.filter((e) => Kt(e.when, t)), p = z(a, o, n.radius * Jt, c);
-	return ee.forEach((e, t) => {
-		let n = (t - (ee.length - 1) / 2) * (e.size + 4);
+	u.center.runs = wn(e, t);
+	let p = e.indicators.filter((e) => hn(e.when, t)), m = B(a, o, n.radius * _n, c);
+	return p.forEach((e, t) => {
+		let n = (t - (p.length - 1) / 2) * (e.size + 4);
 		u.indicators.push({
 			icon: e.icon,
-			x: e.x === void 0 ? p.x + n : a + e.x,
-			y: e.y === void 0 ? p.y : o + e.y,
+			x: e.x === void 0 ? m.x + n : a + e.x,
+			y: e.y === void 0 ? m.y : o + e.y,
 			size: e.size,
 			color: e.color
 		});
 	}), u;
 }
 // src/cards/gauge/gauge-card.ts
-var rn = 56, an = class extends M {
+var En = 56, Dn = class extends N {
 	constructor(...e) {
 		super(...e), this._entities = [], this._tap = () => {
 			if (!this._config) return;
@@ -2093,9 +2440,9 @@ var rn = 56, an = class extends M {
 	}
 	setConfig(e) {
 		try {
-			this._config = Ht(e), this._entities = Ut(this._config), this._error = void 0;
+			this._config = dn(e), this._entities = fn(this._config), this._error = void 0;
 		} catch (e) {
-			throw e instanceof B ? Error(e.message) : e;
+			throw e instanceof V ? Error(e.message) : e;
 		}
 	}
 	getCardSize() {
@@ -2104,7 +2451,7 @@ var rn = 56, an = class extends M {
 	getGridOptions() {
 		return {
 			columns: 6,
-			rows: Math.max(2, Math.round(this._viewHeight() / rn)),
+			rows: Math.max(2, Math.round(this._viewHeight() / En)),
 			min_columns: 3,
 			min_rows: 2
 		};
@@ -2117,7 +2464,7 @@ var rn = 56, an = class extends M {
 	}
 	render() {
 		if (!this._config || !this.hass) return O;
-		let e = nn(this._config, this.hass);
+		let e = Tn(this._config, this.hass);
 		return T`
       <ha-card @click=${this._tap}>
         <svg viewBox="0 0 ${e.width} ${e.height}" style="max-width:${e.width}px" role="img" aria-label=${this._ariaLabel(e)}>
@@ -2132,7 +2479,7 @@ var rn = 56, an = class extends M {
     `;
 	}
 	_viewHeight() {
-		return this._config ? $t(this._config).height : 250;
+		return this._config ? Sn(this._config).height : 250;
 	}
 	_ariaLabel(e) {
 		return e.center.runs.map((e) => e.text).join("");
@@ -2178,20 +2525,20 @@ var rn = 56, an = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-gauge") || customElements.define("smart-mirror-gauge", an), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("smart-mirror-gauge") || customElements.define("smart-mirror-gauge", Dn), window.customCards = window.customCards || [], window.customCards.push({
 	type: "smart-mirror-gauge",
 	name: "Smart Mirror Gauge",
 	description: "Configurable multi-bar arc gauge with a secondary bar, centre display and colour rules.",
 	preview: !0
 });
 // src/cards/floorplan/size.ts
-var on = {
+var On = {
 	width: 100,
 	height: 100
 };
-function sn(e) {
+function kn(e) {
 	let t = /<svg\b[^>]*>/i.exec(e)?.[0];
-	if (!t) return on;
+	if (!t) return On;
 	let n = (e) => RegExp(`\\s${e}\\s*=\\s*["']([^"']*)["']`, "i").exec(t)?.[1], r = n("viewBox")?.trim().split(/[\s,]+/).map(Number);
 	if (r && r.length === 4 && r[2] > 0 && r[3] > 0) return {
 		width: r[2],
@@ -2201,22 +2548,22 @@ function sn(e) {
 	return i > 0 && a > 0 ? {
 		width: i,
 		height: a
-	} : on;
+	} : On;
 }
-var cn = /* @__PURE__ */ new Map();
-function ln(e) {
-	let t = cn.get(e);
-	return t || (t = fetch(e).then((e) => e.ok ? e.text() : Promise.reject(Error(e.statusText))).then(sn).catch(() => on), cn.set(e, t)), t;
+var An = /* @__PURE__ */ new Map();
+function jn(e) {
+	let t = An.get(e);
+	return t || (t = fetch(e).then((e) => e.ok ? e.text() : Promise.reject(Error(e.statusText))).then(kn).catch(() => On), An.set(e, t)), t;
 }
 // src/cards/floorplan/editor.ts
-var un = [
+var Mn = [
 	"light",
 	"door",
 	"window",
 	"occupancy",
 	"alert",
 	"custom"
-], Y = (e, t) => ({
+], X = (e, t) => ({
 	name: e,
 	selector: { select: {
 		mode: "dropdown",
@@ -2225,35 +2572,35 @@ var un = [
 			label: e
 		}))
 	} }
-}), X = (e) => ({
+}), Z = (e) => ({
 	name: e,
 	selector: { number: {
 		mode: "box",
 		step: "any"
 	} }
-}), dn = [{
+}), Nn = [{
 	name: "floorplan",
 	selector: { text: {} }
 }, {
 	type: "grid",
 	name: "",
-	schema: [X("width"), X("height")]
-}], fn = [{
+	schema: [Z("width"), Z("height")]
+}], Pn = [{
 	name: "entity",
 	selector: { entity: {} }
 }, {
 	type: "grid",
 	name: "",
 	schema: [
-		Y("kind", un),
-		Y("shape", ["circle", "rect"]),
-		X("size"),
-		X("width"),
-		X("height"),
-		X("x"),
-		X("y")
+		X("kind", Mn),
+		X("shape", ["circle", "rect"]),
+		Z("size"),
+		Z("width"),
+		Z("height"),
+		Z("x"),
+		Z("y")
 	]
-}], pn = [
+}], Fn = [
 	{
 		name: "name",
 		selector: { text: {} }
@@ -2261,7 +2608,7 @@ var un = [
 	{
 		type: "grid",
 		name: "",
-		schema: [Y("kind", un), Y("mode", ["any", "all"])]
+		schema: [X("kind", Mn), X("mode", ["any", "all"])]
 	},
 	{
 		name: "entities",
@@ -2271,7 +2618,7 @@ var un = [
 		name: "area",
 		selector: { area: {} }
 	}
-], mn = {
+], In = {
 	floorplan: "House SVG URL",
 	width: "Width",
 	height: "Height",
@@ -2285,12 +2632,12 @@ var un = [
 	name: "Name",
 	x: "X",
 	y: "Y"
-}, hn = (e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e !== void 0 && e !== "" && !(Array.isArray(e) && e.length === 0))), gn = class extends M {
+}, Ln = (e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e !== void 0 && e !== "" && !(Array.isArray(e) && e.length === 0))), Rn = class extends N {
 	constructor(...e) {
 		super(...e), this._config = {}, this._natural = {
 			width: 100,
 			height: 100
-		}, this._tool = "select", this._draft = [], this._loaded = "", this._label = (e) => mn[e.name] ?? e.name, this._closeRoom = (e) => {
+		}, this._tool = "select", this._draft = [], this._loaded = "", this._label = (e) => In[e.name] ?? e.name, this._closeRoom = (e) => {
 			e.stopPropagation(), this._finishRoom();
 		};
 	}
@@ -2309,7 +2656,7 @@ var un = [
 	}
 	_refreshSize() {
 		let e = this._config.floorplan;
-		e && e !== this._loaded && (this._loaded = e, ln(e).then((t) => {
+		e && e !== this._loaded && (this._loaded = e, jn(e).then((t) => {
 			this._loaded === e && (this._natural = t);
 		}));
 	}
@@ -2412,7 +2759,7 @@ var un = [
 	}
 	_edit(e, t, n) {
 		let r = [...this._config[e]];
-		r[t] = hn(n), this._fire({
+		r[t] = Ln(n), this._fire({
 			...this._config,
 			[e]: r
 		});
@@ -2467,7 +2814,7 @@ var un = [
       <ha-form
         .hass=${this.hass}
         .data=${n}
-        .schema=${e.type === "marker" ? fn : pn}
+        .schema=${e.type === "marker" ? Pn : Fn}
         .computeLabel=${this._label}
         @value-changed=${(r) => this._edit(t, e.index, {
 			...n,
@@ -2482,9 +2829,9 @@ var un = [
       <ha-form
         .hass=${this.hass}
         .data=${this._config}
-        .schema=${dn}
+        .schema=${Nn}
         .computeLabel=${this._label}
-        @value-changed=${(e) => this._fire(hn({
+        @value-changed=${(e) => this._fire(Ln({
 			...this._config,
 			...e.detail.value
 		}))}
@@ -2577,86 +2924,86 @@ var un = [
   `;
 	}
 };
-customElements.get("smart-mirror-floorplan-editor") || customElements.define("smart-mirror-floorplan-editor", gn);
+customElements.get("smart-mirror-floorplan-editor") || customElements.define("smart-mirror-floorplan-editor", Rn);
 // src/cards/floorplan/colors.ts
-var _n = {
+var zn = {
 	light: "var(--smart-mirror-floorplan-light, #ffd400)",
 	door: "var(--smart-mirror-floorplan-door, #42a2dd)",
 	window: "var(--smart-mirror-floorplan-window, #42a2dd)",
 	occupancy: "var(--smart-mirror-floorplan-occupancy, #4caf50)",
 	alert: "var(--smart-mirror-floorplan-alert, #c00000)",
 	custom: "var(--smart-mirror-floorplan-custom, #ffffff)"
-}, vn = "var(--smart-mirror-floorplan-off, #444444)", yn = "var(--smart-mirror-floorplan-unavailable, #c00000)";
-function bn(e, t, n, r, i, a) {
+}, Bn = "var(--smart-mirror-floorplan-off, #444444)", Vn = "var(--smart-mirror-floorplan-unavailable, #c00000)";
+function Hn(e, t, n, r, i, a) {
 	return e === "unavailable" ? {
-		fill: yn,
+		fill: Vn,
 		opacity: 1
 	} : e === "off" ? {
-		fill: vn,
+		fill: Bn,
 		opacity: .6
 	} : {
-		fill: q(r, n ?? _n[t], i, a),
+		fill: J(r, n ?? zn[t], i, a),
 		opacity: 1
 	};
 }
-function xn(e, t, n, r, i, a) {
+function Un(e, t, n, r, i, a) {
 	if (e === "on") return {
-		fill: q(r, n ?? _n[t], i, a),
+		fill: J(r, n ?? zn[t], i, a),
 		opacity: .35
 	};
 }
 // src/cards/floorplan/config.ts
-var Z = class extends Error {}, Sn = [
+var Q = class extends Error {}, Wn = [
 	"light",
 	"door",
 	"window",
 	"occupancy",
 	"alert",
 	"custom"
-], Cn = ["circle", "rect"], wn = ["any", "all"], Tn = 10;
-function Q(e, t) {
-	if (typeof e != "number" || !Number.isFinite(e)) throw new Z(`${t} must be a number`);
+], Gn = ["circle", "rect"], Kn = ["any", "all"], qn = 10;
+function $(e, t) {
+	if (typeof e != "number" || !Number.isFinite(e)) throw new Q(`${t} must be a number`);
 	return e;
 }
-function $(e, t, n, r) {
+function Jn(e, t, n, r) {
 	if (e === void 0) return n;
-	if (!t.includes(e)) throw new Z(`${r} must be one of ${t.join(", ")}`);
+	if (!t.includes(e)) throw new Q(`${r} must be one of ${t.join(", ")}`);
 	return e;
 }
-function En(e, t) {
-	if (!e || typeof e != "object" || Array.isArray(e)) throw new Z(`${t} must be an object`);
+function Yn(e, t) {
+	if (!e || typeof e != "object" || Array.isArray(e)) throw new Q(`${t} must be an object`);
 	return e;
 }
-function Dn(e, t) {
-	let n = `markers[${t}]`, r = En(e, n);
-	if (typeof r.entity != "string" || r.entity === "") throw new Z(`${n}.entity is required`);
-	let i = $(r.kind, Sn, "light", `${n}.kind`), a = r.size === void 0 ? Tn : Q(r.size, `${n}.size`);
+function Xn(e, t) {
+	let n = `markers[${t}]`, r = Yn(e, n);
+	if (typeof r.entity != "string" || r.entity === "") throw new Q(`${n}.entity is required`);
+	let i = Jn(r.kind, Wn, "light", `${n}.kind`), a = r.size === void 0 ? qn : $(r.size, `${n}.size`);
 	return {
 		entity: r.entity,
-		x: Q(r.x, `${n}.x`),
-		y: Q(r.y, `${n}.y`),
+		x: $(r.x, `${n}.x`),
+		y: $(r.y, `${n}.y`),
 		kind: i,
-		shape: $(r.shape, Cn, i === "door" || i === "window" ? "rect" : "circle", `${n}.shape`),
-		width: r.width === void 0 ? a : Q(r.width, `${n}.width`),
-		height: r.height === void 0 ? a : Q(r.height, `${n}.height`),
+		shape: Jn(r.shape, Gn, i === "door" || i === "window" ? "rect" : "circle", `${n}.shape`),
+		width: r.width === void 0 ? a : $(r.width, `${n}.width`),
+		height: r.height === void 0 ? a : $(r.height, `${n}.height`),
 		color: r.color,
 		color_rules: r.color_rules ?? [],
 		tap_action: r.tap_action
 	};
 }
-function On(e, t) {
-	let n = `rooms[${t}]`, r = En(e, n);
-	if (!Array.isArray(r.points) || r.points.length < 3) throw new Z(`${n}.points needs at least 3 points`);
+function Zn(e, t) {
+	let n = `rooms[${t}]`, r = Yn(e, n);
+	if (!Array.isArray(r.points) || r.points.length < 3) throw new Q(`${n}.points needs at least 3 points`);
 	let i = r.points.map((e, t) => {
-		if (!Array.isArray(e) || e.length !== 2) throw new Z(`${n}.points[${t}] must be [x, y]`);
-		return [Q(e[0], `${n}.points[${t}][0]`), Q(e[1], `${n}.points[${t}][1]`)];
+		if (!Array.isArray(e) || e.length !== 2) throw new Q(`${n}.points[${t}] must be [x, y]`);
+		return [$(e[0], `${n}.points[${t}][0]`), $(e[1], `${n}.points[${t}][1]`)];
 	}), a = r.entities ?? (r.entity ? [r.entity] : []);
-	if (!Array.isArray(a) || a.some((e) => typeof e != "string")) throw new Z(`${n}.entities must be a list of entity ids`);
+	if (!Array.isArray(a) || a.some((e) => typeof e != "string")) throw new Q(`${n}.entities must be a list of entity ids`);
 	return {
 		name: r.name ?? "",
 		points: i,
-		kind: $(r.kind, Sn, "occupancy", `${n}.kind`),
-		mode: $(r.mode, wn, "any", `${n}.mode`),
+		kind: Jn(r.kind, Wn, "occupancy", `${n}.kind`),
+		mode: Jn(r.mode, Kn, "any", `${n}.mode`),
 		entities: a,
 		area: r.area,
 		color: r.color,
@@ -2664,33 +3011,33 @@ function On(e, t) {
 		tap_action: r.tap_action
 	};
 }
-function kn(e) {
-	let t = En(e, "config");
-	if (typeof t.floorplan != "string" || t.floorplan === "") throw new Z("floorplan is required");
+function Qn(e) {
+	let t = Yn(e, "config");
+	if (typeof t.floorplan != "string" || t.floorplan === "") throw new Q("floorplan is required");
 	let n = t.markers ?? [], r = t.rooms ?? [];
-	if (!Array.isArray(n) || !Array.isArray(r)) throw new Z("markers and rooms must be lists");
+	if (!Array.isArray(n) || !Array.isArray(r)) throw new Q("markers and rooms must be lists");
 	return {
 		floorplan: t.floorplan,
-		width: t.width === void 0 ? void 0 : Q(t.width, "width"),
-		height: t.height === void 0 ? void 0 : Q(t.height, "height"),
-		markers: n.filter((e) => !(e && e.entity === "")).map(Dn),
-		rooms: r.map(On)
+		width: t.width === void 0 ? void 0 : $(t.width, "width"),
+		height: t.height === void 0 ? void 0 : $(t.height, "height"),
+		markers: n.filter((e) => !(e && e.entity === "")).map(Xn),
+		rooms: r.map(Zn)
 	};
 }
-function An(e) {
+function $n(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.markers) t.add(n.entity), n.color_rules.forEach((e) => e.when.entity && t.add(e.when.entity));
 	for (let n of e.rooms) n.entities.forEach((e) => t.add(e)), n.color_rules.forEach((e) => e.when.entity && t.add(e.when.entity));
 	return [...t];
 }
 // src/cards/floorplan/state.ts
-var jn = [
+var er = [
 	"on",
 	"open",
 	"home",
 	"occupied",
 	"unlocked"
-], Mn = ["unavailable", "unknown"], Nn = {
+], tr = ["unavailable", "unknown"], nr = {
 	occupancy: [
 		"motion",
 		"occupancy",
@@ -2712,11 +3059,11 @@ var jn = [
 		"tamper"
 	]
 };
-function Pn(e, t) {
+function rr(e, t) {
 	let n = e.states[t];
-	return !n || Mn.includes(n.state) ? "unavailable" : jn.includes(n.state) ? "on" : "off";
+	return !n || tr.includes(n.state) ? "unavailable" : er.includes(n.state) ? "on" : "off";
 }
-function Fn(e, t, n) {
+function ir(e, t, n) {
 	let r = [];
 	for (let [i, a] of Object.entries(e.entities ?? {})) {
 		if (!a || (a.area_id ?? (a.device_id ? e.devices?.[a.device_id]?.area_id : void 0)) !== t) continue;
@@ -2729,21 +3076,21 @@ function Fn(e, t, n) {
 			r.push(i);
 			continue;
 		}
-		let s = Nn[n] ?? [], c = e.states[i]?.attributes.device_class, l = o === "cover" && (n === "door" || n === "window");
+		let s = nr[n] ?? [], c = e.states[i]?.attributes.device_class, l = o === "cover" && (n === "door" || n === "window");
 		(o === "binary_sensor" && c && s.includes(c) || l && (!c || s.includes(c))) && r.push(i);
 	}
 	return r;
 }
-function In(e, t) {
+function ar(e, t) {
 	let n = new Set(t.entities);
-	return t.area && Fn(e, t.area, t.kind).forEach((e) => n.add(e)), [...n];
+	return t.area && ir(e, t.area, t.kind).forEach((e) => n.add(e)), [...n];
 }
-function Ln(e, t) {
-	let n = In(e, t).map((t) => Pn(e, t)).filter((e) => e !== "unavailable");
+function or(e, t) {
+	let n = ar(e, t).map((t) => rr(e, t)).filter((e) => e !== "unavailable");
 	return n.length === 0 ? "unavailable" : (t.mode === "all" ? n.every((e) => e === "on") : n.some((e) => e === "on")) ? "on" : "off";
 }
 // src/cards/floorplan/floorplan-card.ts
-var Rn = class extends M {
+var sr = class extends N {
 	constructor(...e) {
 		super(...e), this._entities = [];
 	}
@@ -2766,13 +3113,13 @@ var Rn = class extends M {
 	}
 	setConfig(e) {
 		try {
-			this._config = kn(e);
+			this._config = Qn(e);
 		} catch (e) {
-			throw e instanceof Z ? Error(e.message) : e;
+			throw e instanceof Q ? Error(e.message) : e;
 		}
-		this._entities = An(this._config);
+		this._entities = $n(this._config);
 		let t = this._config;
-		ln(t.floorplan).then((e) => {
+		jn(t.floorplan).then((e) => {
 			this._config === t && (this._natural = e);
 		});
 	}
@@ -2802,12 +3149,12 @@ var Rn = class extends M {
         <svg viewBox="0 0 ${r} ${i}" style=${this._svgStyle(t)} role="img" aria-label="Floorplan">
           <image href=${t.floorplan} x="0" y="0" width=${r} height=${i} />
           ${t.rooms.map((e) => {
-			let t = In(n, e)[0], r = xn(Ln(n, e), e.kind, e.color, e.color_rules, n, t);
+			let t = ar(n, e)[0], r = Un(or(n, e), e.kind, e.color, e.color_rules, n, t);
 			return r ? E`<polygon points=${e.points.map((e) => e.join(",")).join(" ")} fill=${r.fill}
               fill-opacity=${r.opacity} @click=${() => this._tap(t, e.tap_action)} />` : O;
 		})}
           ${t.markers.map((e) => {
-			let t = Pn(n, e.entity), r = bn(t, e.kind, e.color, e.color_rules, n, e.entity), i = () => this._tap(e.entity, e.tap_action);
+			let t = rr(n, e.entity), r = Hn(t, e.kind, e.color, e.color_rules, n, e.entity), i = () => this._tap(e.entity, e.tap_action);
 			return e.shape === "circle" ? E`<ellipse class=${t} cx=${e.x} cy=${e.y} rx=${e.width / 2} ry=${e.height / 2}
                   fill=${r.fill} fill-opacity=${r.opacity} @click=${i} />` : E`<rect class=${t} x=${e.x - e.width / 2} y=${e.y - e.height / 2} width=${e.width}
                   height=${e.height} fill=${r.fill} fill-opacity=${r.opacity} @click=${i} />`;
@@ -2855,7 +3202,7 @@ var Rn = class extends M {
   `;
 	}
 };
-customElements.get("smart-mirror-floorplan") || customElements.define("smart-mirror-floorplan", Rn), window.customCards = window.customCards || [], window.customCards.push({
+customElements.get("smart-mirror-floorplan") || customElements.define("smart-mirror-floorplan", sr), window.customCards = window.customCards || [], window.customCards.push({
 	type: "smart-mirror-floorplan",
 	name: "Smart Mirror Floorplan",
 	description: "Lights, doors and room highlights placed over a house drawing.",
