@@ -1061,12 +1061,18 @@ var Qe = 3, $e = class extends M {
       width: 60px;
     }
 
+    .weather {
+      display: flex;
+      flex-direction: column;
+    }
+
     .forecast {
+      display: flex;
+      justify-content: space-between;
       margin-top: 10px;
     }
 
     .forecast > span {
-      display: inline-block;
       margin: 0 15px;
       text-align: center;
     }
@@ -2237,6 +2243,8 @@ var un = [
 		Y("kind", un),
 		Y("shape", ["circle", "rect"]),
 		X("size"),
+		X("width"),
+		X("height"),
 		X("x"),
 		X("y")
 	]
@@ -2274,16 +2282,18 @@ var un = [
 	y: "Y"
 }, hn = (e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e !== void 0 && e !== "" && !(Array.isArray(e) && e.length === 0))), gn = class extends M {
 	constructor(...e) {
-		super(...e), this._config = {}, this._size = {
+		super(...e), this._config = {}, this._natural = {
 			width: 100,
 			height: 100
-		}, this._tool = "select", this._draft = [], this._loaded = "", this._label = (e) => mn[e.name] ?? e.name;
+		}, this._tool = "select", this._draft = [], this._loaded = "", this._label = (e) => mn[e.name] ?? e.name, this._closeRoom = (e) => {
+			e.stopPropagation(), this._finishRoom();
+		};
 	}
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
 			_config: { state: !0 },
-			_size: { state: !0 },
+			_natural: { state: !0 },
 			_tool: { state: !0 },
 			_sel: { state: !0 },
 			_draft: { state: !0 }
@@ -2293,16 +2303,17 @@ var un = [
 		this._config = e, this._refreshSize();
 	}
 	_refreshSize() {
-		let e = this._config.floorplan, t = this._config;
-		t.width && t.height ? this._size = {
-			width: t.width,
-			height: t.height
-		} : e && e !== this._loaded && (this._loaded = e, ln(e).then((e) => {
-			this._size = {
-				width: t.width ?? e.width,
-				height: t.height ?? e.height
-			};
+		let e = this._config.floorplan;
+		e && e !== this._loaded && (this._loaded = e, ln(e).then((t) => {
+			this._loaded === e && (this._natural = t);
 		}));
+	}
+	get _size() {
+		let e = this._config;
+		return {
+			width: e.width || this._natural.width,
+			height: e.height || this._natural.height
+		};
 	}
 	_fire(e) {
 		this._config = e, this._refreshSize(), this.dispatchEvent(new CustomEvent("config-changed", {
@@ -2383,6 +2394,9 @@ var un = [
 			index: e.length - 1
 		}, this._draft = [], this._tool = "select";
 	}
+	_undoPoint() {
+		this._draft = this._draft.slice(0, -1);
+	}
 	_setTool(e) {
 		this._tool = e, this._draft = [];
 	}
@@ -2429,18 +2443,18 @@ var un = [
 			})} />`) : O}`;
 		})}
         ${r.map((e, t) => {
-			let n = e.size ?? 10;
-			return E`<circle class="marker ${a?.type === "marker" && a.index === t ? "selected" : ""}" cx=${e.x} cy=${e.y} r=${n / 2}
-            @pointerdown=${(e) => this._startDrag(e, {
+			let n = e.size ?? 10, r = e.width ?? n, i = e.height ?? n, o = a?.type === "marker" && a.index === t, s = (e) => this._startDrag(e, {
 				type: "marker",
 				index: t
 			}, {
 				type: "marker",
 				index: t
-			})} />`;
+			});
+			return (e.shape ?? (e.kind === "door" || e.kind === "window" ? "rect" : "circle")) === "rect" ? E`<rect class="marker ${o ? "selected" : ""}" x=${e.x - r / 2} y=${e.y - i / 2} width=${r} height=${i} @pointerdown=${s} />` : E`<ellipse class="marker ${o ? "selected" : ""}" cx=${e.x} cy=${e.y} rx=${r / 2} ry=${i / 2} @pointerdown=${s} />`;
 		})}
         ${this._draft.length > 0 ? E`<polyline class="draft" points=${this._draft.map((e) => e.join(",")).join(" ")} />
-              ${this._draft.map((e) => E`<circle class="vertex" cx=${e[0]} cy=${e[1]} r=${n * 1.5} />`)}` : O}
+              ${this._draft.map((e, t) => E`<circle class="vertex ${t === 0 && this._draft.length >= 3 ? "close" : ""}" cx=${e[0]} cy=${e[1]} r=${n * 1.5}
+                  @pointerdown=${t === 0 && this._draft.length >= 3 ? this._closeRoom : O} />`)}` : O}
       </svg>
     `;
 	}
@@ -2480,10 +2494,11 @@ var un = [
 			["marker", "Add marker"],
 			["room", "Draw room"]
 		].map(([e, t]) => T`<button class=${this._tool === e ? "active" : ""} @click=${() => this._setTool(e)}>${t}</button>`)}
-        ${this._tool === "room" ? T`<button ?disabled=${this._draft.length < 3} @click=${this._finishRoom}>Finish room</button>` : O}
+        ${this._tool === "room" ? T`<button ?disabled=${this._draft.length === 0} @click=${this._undoPoint}>Undo point</button>
+              <button class="active" ?disabled=${this._draft.length < 3} @click=${this._finishRoom}>Finish room</button>` : O}
       </div>
       <p class="hint">
-        ${this._tool === "marker" ? "Click the plan to place a marker." : this._tool === "room" ? "Click each corner of the room, then finish." : "Select to edit. Drag markers and room corners to move them."}
+        ${this._tool === "marker" ? "Click the plan to place a marker." : this._tool === "room" ? `Click each corner of the room, then press Finish room or click the first point to close it. (${this._draft.length} placed, at least 3 needed)` : "Select to edit. Drag markers and room corners to move them."}
       </p>
       ${this._canvas()} ${this._details()}
     ` : O;
@@ -2546,6 +2561,13 @@ var un = [
       stroke: #000;
       cursor: move;
     }
+    .vertex.close {
+      fill: #4caf50;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
     .draft {
       fill: none;
       stroke: #fff;
@@ -2607,15 +2629,15 @@ function En(e, t) {
 function Dn(e, t) {
 	let n = `markers[${t}]`, r = En(e, n);
 	if (typeof r.entity != "string" || r.entity === "") throw new Z(`${n}.entity is required`);
-	let i = r.size === void 0 ? Tn : Q(r.size, `${n}.size`);
+	let i = $(r.kind, Sn, "light", `${n}.kind`), a = r.size === void 0 ? Tn : Q(r.size, `${n}.size`);
 	return {
 		entity: r.entity,
 		x: Q(r.x, `${n}.x`),
 		y: Q(r.y, `${n}.y`),
-		kind: $(r.kind, Sn, "light", `${n}.kind`),
-		shape: $(r.shape, Cn, "circle", `${n}.shape`),
-		width: r.width === void 0 ? i : Q(r.width, `${n}.width`),
-		height: r.height === void 0 ? i : Q(r.height, `${n}.height`),
+		kind: i,
+		shape: $(r.shape, Cn, i === "door" || i === "window" ? "rect" : "circle", `${n}.shape`),
+		width: r.width === void 0 ? a : Q(r.width, `${n}.width`),
+		height: r.height === void 0 ? a : Q(r.height, `${n}.height`),
 		color: r.color,
 		color_rules: r.color_rules ?? [],
 		tap_action: r.tap_action
@@ -2629,7 +2651,6 @@ function On(e, t) {
 		return [Q(e[0], `${n}.points[${t}][0]`), Q(e[1], `${n}.points[${t}][1]`)];
 	}), a = r.entities ?? (r.entity ? [r.entity] : []);
 	if (!Array.isArray(a) || a.some((e) => typeof e != "string")) throw new Z(`${n}.entities must be a list of entity ids`);
-	if (a.length === 0 && !r.area) throw new Z(`${n} needs entities or an area`);
 	return {
 		name: r.name ?? "",
 		points: i,
@@ -2651,7 +2672,7 @@ function kn(e) {
 		floorplan: t.floorplan,
 		width: t.width === void 0 ? void 0 : Q(t.width, "width"),
 		height: t.height === void 0 ? void 0 : Q(t.height, "height"),
-		markers: n.map(Dn),
+		markers: n.filter((e) => !(e && e.entity === "")).map(Dn),
 		rooms: r.map(On)
 	};
 }
@@ -2729,7 +2750,7 @@ var Rn = class extends M {
 		this.properties = {
 			hass: { attribute: !1 },
 			_config: { state: !0 },
-			_size: { state: !0 }
+			_natural: { state: !0 }
 		};
 	}
 	static getStubConfig() {
@@ -2748,17 +2769,20 @@ var Rn = class extends M {
 		} catch (e) {
 			throw e instanceof Z ? Error(e.message) : e;
 		}
-		this._entities = An(this._config), this._size = void 0;
+		this._entities = An(this._config);
 		let t = this._config;
-		t.width && t.height ? this._size = {
-			width: t.width,
-			height: t.height
-		} : ln(t.floorplan).then((e) => {
-			this._config === t && (this._size = {
-				width: t.width ?? e.width,
-				height: t.height ?? e.height
-			});
+		t.width && t.height || ln(t.floorplan).then((e) => {
+			this._config === t && (this._natural = e);
 		});
+	}
+	_size() {
+		let e = this._config;
+		if (!e) return;
+		let t = e.width || this._natural?.width, n = e.height || this._natural?.height;
+		return t && n ? {
+			width: t,
+			height: n
+		} : void 0;
 	}
 	getCardSize() {
 		return 6;
@@ -2773,26 +2797,27 @@ var Rn = class extends M {
 	}
 	shouldUpdate(e) {
 		if (!this._config) return !1;
-		if (e.has("_config") || e.has("_size")) return !0;
+		if (e.has("_config") || e.has("_natural")) return !0;
 		let t = e.get("hass");
 		return !t || !this.hass || this._config.rooms.some((e) => e.area) && (t.entities !== this.hass.entities || t.devices !== this.hass.devices) ? !0 : this._entities.some((e) => t.states[e] !== this.hass.states[e]);
 	}
 	render() {
-		if (!this._config || !this.hass || !this._size) return O;
-		let e = this._config, t = this.hass, { width: n, height: r } = this._size;
+		let e = this._size();
+		if (!this._config || !this.hass || !e) return O;
+		let t = this._config, n = this.hass, { width: r, height: i } = e;
 		return T`
       <ha-card>
-        <svg viewBox="0 0 ${n} ${r}" role="img" aria-label="Floorplan">
-          <image href=${e.floorplan} x="0" y="0" width=${n} height=${r} />
-          ${e.rooms.map((e) => {
-			let n = In(t, e)[0], r = xn(Ln(t, e), e.kind, e.color, e.color_rules, t, n);
+        <svg viewBox="0 0 ${r} ${i}" role="img" aria-label="Floorplan">
+          <image href=${t.floorplan} x="0" y="0" width=${r} height=${i} />
+          ${t.rooms.map((e) => {
+			let t = In(n, e)[0], r = xn(Ln(n, e), e.kind, e.color, e.color_rules, n, t);
 			return r ? E`<polygon points=${e.points.map((e) => e.join(",")).join(" ")} fill=${r.fill}
-              fill-opacity=${r.opacity} @click=${() => this._tap(n, e.tap_action)} />` : O;
+              fill-opacity=${r.opacity} @click=${() => this._tap(t, e.tap_action)} />` : O;
 		})}
-          ${e.markers.map((e) => {
-			let n = Pn(t, e.entity), r = bn(n, e.kind, e.color, e.color_rules, t, e.entity), i = () => this._tap(e.entity, e.tap_action);
-			return e.shape === "circle" ? E`<ellipse class=${n} cx=${e.x} cy=${e.y} rx=${e.width / 2} ry=${e.height / 2}
-                  fill=${r.fill} fill-opacity=${r.opacity} @click=${i} />` : E`<rect class=${n} x=${e.x - e.width / 2} y=${e.y - e.height / 2} width=${e.width}
+          ${t.markers.map((e) => {
+			let t = Pn(n, e.entity), r = bn(t, e.kind, e.color, e.color_rules, n, e.entity), i = () => this._tap(e.entity, e.tap_action);
+			return e.shape === "circle" ? E`<ellipse class=${t} cx=${e.x} cy=${e.y} rx=${e.width / 2} ry=${e.height / 2}
+                  fill=${r.fill} fill-opacity=${r.opacity} @click=${i} />` : E`<rect class=${t} x=${e.x - e.width / 2} y=${e.y - e.height / 2} width=${e.width}
                   height=${e.height} fill=${r.fill} fill-opacity=${r.opacity} @click=${i} />`;
 		})}
         </svg>
