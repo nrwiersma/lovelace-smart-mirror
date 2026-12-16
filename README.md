@@ -183,7 +183,7 @@ markers:
     height: 8
 ```
 
-Coordinates use the SVG's `viewBox` (override with `width` and `height`).
+Coordinates use the SVG's `viewBox`. `width` and `height` set the rendered size in pixels (set one to keep the aspect ratio).
 
 - Marker `kind`: `light`, `door`, `window`, `occupancy`, `alert` or `custom`. `shape` is `circle` or `rect`; `size` sets both dimensions, or use `width`/`height`. `color` and `color_rules` (as in the gauge) apply while on.
 - States `on`, `open`, `home` and `occupied` count as on; `unavailable` and `unknown` show as unavailable. Off markers are dimmed.

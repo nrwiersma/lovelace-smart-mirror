@@ -172,26 +172,26 @@ export class SmartMirrorLayout extends LitElement {
     }
 
     .region.bar {
+      display: flex;
       width: 100%;
       text-align: center;
     }
 
+    .region.top.bar {
+      align-items: flex-start;
+    }
+
+    .region.bottom.bar {
+      align-items: flex-end;
+    }
+
     .region.bar > .region {
-      position: absolute;
+      position: static;
     }
 
-    .region.top.bar > .region {
-      top: 0;
-    }
-
-    .region.bottom.bar > .region {
-      bottom: 0;
-    }
-
-    .region.top.center,
-    .region.bottom.center {
-      left: 50%;
-      transform: translateX(-50%);
+    .region.bar > .region.center {
+      flex: 1;
+      min-width: 0;
     }
 
     .region.middle.center {
@@ -199,6 +199,11 @@ export class SmartMirrorLayout extends LitElement {
       width: 100%;
       text-align: center;
       transform: translateY(-50%);
+    }
+
+    .region.center .module > * {
+      display: block;
+      width: 100%;
     }
 
     .region.top .container {

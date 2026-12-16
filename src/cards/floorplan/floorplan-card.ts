@@ -39,24 +39,11 @@ export class FloorplanCard extends LitElement {
     }
     this._entities = collectEntities(this._config);
     const c = this._config;
-    if (c.width && c.height) {
-      return;
-    }
     loadSize(c.floorplan).then((s) => {
       if (this._config === c) {
         this._natural = s;
       }
     });
-  }
-
-  private _size(): Size | undefined {
-    const c = this._config;
-    if (!c) {
-      return undefined;
-    }
-    const width = c.width || this._natural?.width;
-    const height = c.height || this._natural?.height;
-    return width && height ? { width, height } : undefined;
   }
 
   getCardSize(): number {
@@ -86,7 +73,7 @@ export class FloorplanCard extends LitElement {
   }
 
   protected render(): TemplateResult | typeof nothing {
-    const size = this._size();
+    const size = this._natural;
     if (!this._config || !this.hass || !size) {
       return nothing;
     }
@@ -95,7 +82,7 @@ export class FloorplanCard extends LitElement {
     const { width, height } = size;
     return html`
       <ha-card>
-        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Floorplan">
+        <svg viewBox="0 0 ${width} ${height}" style=${this._svgStyle(c)} role="img" aria-label="Floorplan">
           <image href=${c.floorplan} x="0" y="0" width=${width} height=${height} />
           ${c.rooms.map((r) => {
             const first = roomEntities(hass, r)[0];
@@ -119,6 +106,15 @@ export class FloorplanCard extends LitElement {
         </svg>
       </ha-card>
     `;
+  }
+
+  private _svgStyle(c: FloorplanConfig): string {
+    if (!c.width && !c.height) {
+      return '';
+    }
+    const width = c.width ? `${c.width}px` : 'auto';
+    const height = c.height ? `${c.height}px` : 'auto';
+    return `width:${width};height:${height};max-width:none;max-height:none`;
   }
 
   private _tap(entity: string | undefined, tap?: TapAction): void {

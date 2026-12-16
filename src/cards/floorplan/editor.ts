@@ -92,8 +92,7 @@ export class FloorplanCardEditor extends LitElement {
   }
 
   private get _size(): Size {
-    const c = this._config;
-    return { width: c.width || this._natural.width, height: c.height || this._natural.height };
+    return this._natural;
   }
 
   private _fire(config: Cfg): void {

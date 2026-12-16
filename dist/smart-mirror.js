@@ -650,26 +650,26 @@ var Le = class extends M {
     }
 
     .region.bar {
+      display: flex;
       width: 100%;
       text-align: center;
     }
 
+    .region.top.bar {
+      align-items: flex-start;
+    }
+
+    .region.bottom.bar {
+      align-items: flex-end;
+    }
+
     .region.bar > .region {
-      position: absolute;
+      position: static;
     }
 
-    .region.top.bar > .region {
-      top: 0;
-    }
-
-    .region.bottom.bar > .region {
-      bottom: 0;
-    }
-
-    .region.top.center,
-    .region.bottom.center {
-      left: 50%;
-      transform: translateX(-50%);
+    .region.bar > .region.center {
+      flex: 1;
+      min-width: 0;
     }
 
     .region.middle.center {
@@ -677,6 +677,11 @@ var Le = class extends M {
       width: 100%;
       text-align: center;
       transform: translateY(-50%);
+    }
+
+    .region.center .module > * {
+      display: block;
+      width: 100%;
     }
 
     .region.top .container {
@@ -2309,11 +2314,7 @@ var un = [
 		}));
 	}
 	get _size() {
-		let e = this._config;
-		return {
-			width: e.width || this._natural.width,
-			height: e.height || this._natural.height
-		};
+		return this._natural;
 	}
 	_fire(e) {
 		this._config = e, this._refreshSize(), this.dispatchEvent(new CustomEvent("config-changed", {
@@ -2771,18 +2772,9 @@ var Rn = class extends M {
 		}
 		this._entities = An(this._config);
 		let t = this._config;
-		t.width && t.height || ln(t.floorplan).then((e) => {
+		ln(t.floorplan).then((e) => {
 			this._config === t && (this._natural = e);
 		});
-	}
-	_size() {
-		let e = this._config;
-		if (!e) return;
-		let t = e.width || this._natural?.width, n = e.height || this._natural?.height;
-		return t && n ? {
-			width: t,
-			height: n
-		} : void 0;
 	}
 	getCardSize() {
 		return 6;
@@ -2802,12 +2794,12 @@ var Rn = class extends M {
 		return !t || !this.hass || this._config.rooms.some((e) => e.area) && (t.entities !== this.hass.entities || t.devices !== this.hass.devices) ? !0 : this._entities.some((e) => t.states[e] !== this.hass.states[e]);
 	}
 	render() {
-		let e = this._size();
+		let e = this._natural;
 		if (!this._config || !this.hass || !e) return O;
 		let t = this._config, n = this.hass, { width: r, height: i } = e;
 		return T`
       <ha-card>
-        <svg viewBox="0 0 ${r} ${i}" role="img" aria-label="Floorplan">
+        <svg viewBox="0 0 ${r} ${i}" style=${this._svgStyle(t)} role="img" aria-label="Floorplan">
           <image href=${t.floorplan} x="0" y="0" width=${r} height=${i} />
           ${t.rooms.map((e) => {
 			let t = In(n, e)[0], r = xn(Ln(n, e), e.kind, e.color, e.color_rules, n, t);
@@ -2823,6 +2815,9 @@ var Rn = class extends M {
         </svg>
       </ha-card>
     `;
+	}
+	_svgStyle(e) {
+		return !e.width && !e.height ? "" : `width:${e.width ? `${e.width}px` : "auto"};height:${e.height ? `${e.height}px` : "auto"};max-width:none;max-height:none`;
 	}
 	_tap(e, t) {
 		let n = t ?? { action: "more-info" };
